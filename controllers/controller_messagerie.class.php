@@ -1,0 +1,101 @@
+<?php
+
+class ControllerMessagerie extends Controller
+{
+    public function __construct(\Twig\Loader\FilesystemLoader $loader, \Twig\Environment $twig)
+    {
+        parent::__construct($loader, $twig);
+    }
+
+    // Affiche la liste des discussions et les messages de la personne choisie
+    public function lister()
+    {
+        //Utilisateur connecté
+        $userEmail = "alalisse@caks";
+
+        $managerMessage = new MessageDAO($this->getPdo());
+        $managerEntreprise = new EntrepriseDAO($this->getPdo());
+        $managerEtudiant = new EtudiantDAO($this->getPdo());
+
+        //Les personnes avec qui l'utilisateur a discuté
+        $tousLesMessages = $managerMessage->findAllByEmail($userEmail);
+        $conversations = [];
+        foreach ($tousLesMessages as $message) {
+            if ($message->getEmailExpediteur() == $userEmail) {
+                $autre = $message->getEmailDestinataire();
+            } else {
+                $autre = $message->getEmailExpediteur();
+            }
+
+            if (!isset($conversations[$autre])) {
+                // c'est une entreprise ou un étudiant 
+                $entreprise = $managerEntreprise->findByEmail($autre);
+                if ($entreprise != null) {
+                    $nom = $entreprise->getNom();
+                } else {
+                    $etudiant = $managerEtudiant->findByEmail($autre);
+                    if ($etudiant != null) {
+                        $nom = $etudiant->getPrenom() . ' ' . $etudiant->getNom();
+                    } else {
+                        $nom = $autre;
+                    }
+                }
+                $conversations[$autre] = ['email' => $autre, 'nom' => $nom];
+            }
+        }
+
+        //La personne choisie dans l'adresse 
+        if (isset($_GET['email'])) {
+            $emailChoisi = $_GET['email'];
+        } else {
+            $emailChoisi = '';
+        }
+
+        $destinataireNom = '';
+        $messages = [];
+        if ($emailChoisi != '') {
+            if (isset($conversations[$emailChoisi])) {
+                $destinataireNom = $conversations[$emailChoisi]['nom'];
+            } else {
+                $destinataireNom = $emailChoisi;
+            }
+            $messages = $managerMessage->findConversation($userEmail, $emailChoisi);
+        }
+
+
+        $template = $this->getTwig()->load('page_messagerie.html.twig');
+        echo $template->render([
+            'conversations' => $conversations,
+            'email_choisi' => $emailChoisi,
+            'destinataire_nom' => $destinataireNom,
+            'messages' => $messages,
+            'user_email' => $userEmail
+        ]);
+    }
+
+    // Enregistre un message envoyé par le formulaire, puis revient sur la discussion
+    public function envoyer()
+    {
+        $userEmail = "alalisse@caks";
+
+        if (isset($_POST['email_destinataire'])) {
+            $emailDestinataire = $_POST['email_destinataire'];
+        } else {
+            $emailDestinataire = '';
+        }
+        if (isset($_POST['message'])) {
+            $texte = trim($_POST['message']);
+        } else {
+            $texte = '';
+        }
+
+        if ($emailDestinataire != '' && $texte != '') {
+            $message = new Message($userEmail, $emailDestinataire, $texte);
+            $managerMessage = new MessageDAO($this->getPdo());
+            $managerMessage->insert($message);
+        }
+
+        header('Location: index.php?controller=messagerie&methode=lister&email=' . urlencode($emailDestinataire));
+        exit;
+    }
+}
