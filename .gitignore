@@ -1,5 +1,9 @@
 
 config.yml
+/vendor
+/node_modules
+/nodes_modules
+
 
 .env
 .env.local
