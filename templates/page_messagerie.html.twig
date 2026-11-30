@@ -14,7 +14,7 @@
 
           <!-- une ligne par personne avec qui on a discuté -->
           {% for conv in conversations %}
-            <a href="messagerie.php?email={{ conv.email|url_encode }}"
+            <a href="index.php?controller=messagerie&methode=lister&email={{ conv.email|url_encode }}"
                class="list-group-item list-group-item-action {{ conv.email == email_choisi ? 'active' : '' }}">
               <div class="fw-bold">{{ conv.nom }}</div>
             </a>
@@ -66,7 +66,7 @@
 
         <!-- envoie du message -->
         <div class="card-footer bg-white">
-          <form method="POST" class="d-flex gap-2">
+          <form method="POST" action="index.php?controller=messagerie&methode=envoyer" class="d-flex gap-2">
             <input type="hidden" name="email_destinataire" value="{{ email_choisi }}">
             <input type="text" name="message" class="form-control" placeholder="Écrivez votre message..." required>
             <button type="submit" class="btn btn-primary">Envoyer</button>
