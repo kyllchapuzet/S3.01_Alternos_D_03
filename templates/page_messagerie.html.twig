@@ -79,4 +79,14 @@
   </div>
 </div>
 
+
+
+
+<script>
+    // Au chargement de la page, on descend tout en bas de la conversation
+    const zoneMessages = document.getElementById('zone-messages');
+    if (zoneMessages) {
+        zoneMessages.scrollTop = zoneMessages.scrollHeight;
+    }
+</script>
 {% endblock %}
