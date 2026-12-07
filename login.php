@@ -2,7 +2,6 @@
 require_once 'include.php';
 
 $email = $_POST['login'] ?? '';
-$erreur = null;
 
 $pdo = new PDO("mysql:host={$GLOBALS['config']['bd']['host']};dbname={$GLOBALS['config']['bd']['name']}", $GLOBALS['config']['bd']['user'], $GLOBALS['config']['bd']['password']);
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -26,6 +25,7 @@ if (!$user) {
     if ($mdpCrypte == $passwordCrypte) {
         $_SESSION['login'] = $email;
         header('Location: index.php');
+
 
     } else {
         $erreur = "Mot de passe incorrect";

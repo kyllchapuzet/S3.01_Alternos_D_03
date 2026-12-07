@@ -7,10 +7,11 @@
     <title>{% block title %}{% endblock %}</title>
     <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css">
     <script type="module" src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <meta http-equiv="refresh" content="30">
 </head>
 
 <body class="container ">
-    <nav class="navbar sm:navbar-expand bg-1 fg-2">
+    <nav class="navbar sm:navbar-expand bg-1 fg-2 rounded">
   <div class="container-fluid">
     <a class="navbar-brand" href="index.php">
       <img src="images/logoAlternos.png" alt="Logo Alternos" width="163" height="54" class="d-inline-block align-text-top">
@@ -32,7 +33,7 @@
             <a class="nav-link active" aria-current="page" href="aidesFinancieres.php">Consulter mes aides finacières</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="messagerie.php">Messagerie</a>
+            <a class="nav-link" href="index.php?controller=messagerie&methode=lister">Messagerie</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="aPropos.php">A propos</a>
@@ -140,4 +141,3 @@
 
 </body>
 </html>
-

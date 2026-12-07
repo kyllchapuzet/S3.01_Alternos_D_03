@@ -39,6 +39,7 @@
                 <input type="hidden" name="champ" value="nom">
                 <input type="text" name="valeur" value="{{ user.nom }}">
                 <button type="submit" class="btn">✓</button>
+                <a href="pageProfil.php" class="btn">Annuler</a>
               </form>
             {% else %}
               {{ user.nom }} <a href="pageProfil.php?modif=nom" class="btn">✎</a>
@@ -52,6 +53,7 @@
                 <input type="hidden" name="champ" value="prenom">
                 <input type="text" name="valeur" value="{{ user.prenom }}">
                 <button type="submit" class="btn">✓</button>
+                <a href="pageProfil.php" class="btn">Annuler</a>
               </form>
             {% else %}
               {{ user.prenom }} <a href="pageProfil.php?modif=prenom" class="btn">✎</a>
@@ -65,9 +67,24 @@
                 <input type="hidden" name="champ" value="email">
                 <input type="email" name="valeur" value="{{ user.email }}">
                 <button type="submit" class="btn">✓</button>
+                <a href="pageProfil.php" class="btn">Annuler</a>
               </form>
             {% else %}
               {{ user.email }} <a href="pageProfil.php?modif=email" class="btn">✎</a>
+            {% endif %}
+          </li>
+
+          <li>
+              <strong>Mot de passe :</strong>
+              {% if modif == 'password' %}
+                <form method="post" action="pageProfil.php" style="display:inline;">
+                <input type="hidden" name="champ" value="password">
+                <input type="password" name="valeur" placeholder="Nouveau mot de passe" required>
+                <button type="submit" class="btn">✓</button>
+                <a href="pageProfil.php" class="btn">Annuler</a>
+              </form>
+            {% else %}
+              ••••••••••• <a href="pageProfil.php?modif=password" class="btn">✎</a>
             {% endif %}
           </li>
 
@@ -78,6 +95,7 @@
                 <input type="hidden" name="champ" value="numTel">
                 <input type="tel" name="valeur" value="{{ user.numTel }}">
                 <button type="submit" class="btn">✓</button>
+                <a href="pageProfil.php" class="btn">Annuler</a>
               </form>
             {% else %}
               {{ user.numTel }} <a href="pageProfil.php?modif=tel" class="btn">✎</a>
@@ -91,16 +109,13 @@
                 <input type="hidden" name="champ" value="adresse">
                 <input type="text" name="valeur" value="{{ user.adresse }}">
                 <button type="submit" class="btn">✓</button>
+                <a href="pageProfil.php" class="btn">Annuler</a>
               </form>
             {% else %}
               {{ user.adresse }} <a href="pageProfil.php?modif=adresse" class="btn">✎</a>
             {% endif %}
           </li>
         </ul>
-        <li class="list-unstyled">
-            <a class="btn">Modifier mon mot de passe</a>
-        </li>
-        
       </div>
     </div>
   </div>
