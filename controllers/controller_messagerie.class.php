@@ -8,10 +8,14 @@ class ControllerMessagerie extends Controller
     }
 
     // Affiche la liste des discussions et les messages de la personne choisie
-    public function lister()
+    public function lister(): void
     {
-        //Utilisateur connecté
-        $userEmail = "alalisse@caks";
+        // L'utilisateur connecté vient de la session
+        if (!isset($_SESSION['login'])) {
+            header('Location: pageConnexion.php');
+            exit;
+        }
+        $userEmail = $_SESSION['login'];
 
         $managerMessage = new MessageDAO($this->getPdo());
         $managerEntreprise = new EntrepriseDAO($this->getPdo());
@@ -74,9 +78,14 @@ class ControllerMessagerie extends Controller
     }
 
     // Enregistre un message envoyé par le formulaire, puis revient sur la discussion
-    public function envoyer()
+    public function envoyer(): void
     {
-        $userEmail = "alalisse@caks";
+        // L'utilisateur connecté vient de la session
+        if (!isset($_SESSION['login'])) {
+            header('Location: pageConnexion.php');
+            exit;
+        }
+        $userEmail = $_SESSION['login'];
 
         if (isset($_POST['email_destinataire'])) {
             $emailDestinataire = $_POST['email_destinataire'];

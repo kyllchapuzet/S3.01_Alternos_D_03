@@ -2,7 +2,7 @@
 
 class Controller
 {
-    private PDO $pdo;
+    private ?PDO $pdo;
     private \Twig\Loader\FilesystemLoader $loader;
     private \Twig\Environment $twig;
     private ?array $get = null;

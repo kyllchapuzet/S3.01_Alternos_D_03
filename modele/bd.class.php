@@ -36,7 +36,7 @@ class Bd
     {
     }
 
-    public function __wakeup()
+    public function __wakeup()//transforme un objet en une chaîne de texte, pour le stocker ou le transmettre
     {
         throw new Exception("Un singleton ne doit pas être désérialisé");
     }
