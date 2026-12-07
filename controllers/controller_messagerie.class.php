@@ -63,9 +63,9 @@ class ControllerMessagerie extends Controller
             } else {
                 $destinataireNom = $emailChoisi;
             }
-            $messages = $managerMessage->findConversation($userEmail, $emailChoisi);
+            $messages = $managerMessage->findConversation($userEmail, $emailChoisi) ;
         }
-
+ 
 
         $template = $this->getTwig()->load('page_messagerie.html.twig');
         echo $template->render([
