@@ -4,6 +4,8 @@
     //Ajout de l'autoload de composer
     require_once 'vendor/autoload.php';
 
+    require_once 'modeles/postuler.class.php';
+
 
     //Import de la classe Yaml (nécessite l'installation de symfony/yaml via Composer) -->
     use Symfony\Component\Yaml\Yaml;
