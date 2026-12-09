@@ -98,10 +98,20 @@ class ControllerMessagerie extends Controller
             $texte = '';
         }
 
-        if ($emailDestinataire != '' && $texte != '') {
-            $message = new Message($userEmail, $emailDestinataire, $texte);
-            $managerMessage = new MessageDAO($this->getPdo());
-            $managerMessage->insert($message);
+        // Le message doit avoir un destinataire (autre que soi), un texte non vide et de 1000 caractères au plus
+        if ($emailDestinataire != '' && $emailDestinataire != $userEmail && $texte != '' && mb_strlen($texte) <= 1000) {
+
+            // Le destinataire doit exister : une entreprise ou un étudiant
+            $managerEntreprise = new EntrepriseDAO($this->getPdo());
+            $managerEtudiant = new EtudiantDAO($this->getPdo());
+            $destinataireExiste = $managerEntreprise->findByEmail($emailDestinataire) != null
+                || $managerEtudiant->findByEmail($emailDestinataire) != null;
+
+            if ($destinataireExiste) {
+                $message = new Message($userEmail, $emailDestinataire, $texte);
+                $managerMessage = new MessageDAO($this->getPdo());
+                $managerMessage->insert($message);
+            }
         }
 
         header('Location: index.php?controller=messagerie&methode=lister&email=' . urlencode($emailDestinataire));

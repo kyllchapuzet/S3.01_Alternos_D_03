@@ -68,7 +68,7 @@
         <div class="card-footer bg-white">
           <form method="POST" action="index.php?controller=messagerie&methode=envoyer" class="d-flex gap-2">
             <input type="hidden" name="email_destinataire" value="{{ email_choisi }}">
-            <input type="text" name="message" class="form-control" placeholder="Écrivez votre message..." required>
+            <input type="text" name="message" class="form-control" maxlength="1000" placeholder="Écrivez votre message..." required>
             <button type="submit" class="btn btn-primary">Envoyer</button>
           </form>
         </div>
