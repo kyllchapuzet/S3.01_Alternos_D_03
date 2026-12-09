@@ -34,6 +34,8 @@
     require_once 'modeles/entreprise_dao.class.php';
     require_once 'modeles/etudiant.class.php';
     require_once 'modeles/etudiant_dao.class.php';
+    require_once 'modeles/logement.class.php';
+    require_once 'modeles/logement.dao.php';
 
     // Les contrôleurs (la classe mère AVANT ses enfants)
     require_once 'controllers/controller.class.php';
