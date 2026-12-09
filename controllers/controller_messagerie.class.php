@@ -63,6 +63,12 @@ class ControllerMessagerie extends Controller
         } else {
             $emailChoisi = '';
         }
+        // Si aucune discussion n'est choisie, on ouvre la plus récente (la première de la liste)
+        if ($emailChoisi == '' && count($conversations) > 0) {
+            $premier = array_key_first($conversations);
+            header('Location: index.php?controller=messagerie&methode=lister&email=' . urlencode($premier));
+            exit;
+        }
 
         $destinataireNom = '';
         $messages = [];
