@@ -21,7 +21,7 @@ class ControllerMessagerie extends Controller
         $managerEntreprise = new EntrepriseDAO($this->getPdo());
         $managerEtudiant = new EtudiantDAO($this->getPdo());
 
-        //Les personnes avec qui l'utilisateur a discuté
+        // Les personnes avec qui l'utilisateur a discuté
         $tousLesMessages = $managerMessage->findAllByEmail($userEmail);
         $conversations = [];
         foreach ($tousLesMessages as $message) {
@@ -31,28 +31,43 @@ class ControllerMessagerie extends Controller
                 $autre = $message->getEmailExpediteur();
             }
 
+            // On ignore les messages sans personne valide ou envoyés à soi-même
+            if ($autre == null || $autre == '' || $autre == $userEmail) {
+                continue;
+            }
+
             if (!isset($conversations[$autre])) {
-                // c'est une entreprise ou un étudiant 
+                // c'est une entreprise ou un étudiant
                 $entreprise = $managerEntreprise->findByEmail($autre);
                 if ($entreprise != null) {
                     $nom = $entreprise->getNom();
                 } else {
                     $etudiant = $managerEtudiant->findByEmail($autre);
                     if ($etudiant != null) {
-                        $nom = $etudiant->getPrenom() . ' ' . $etudiant->getNom();
+                        $nom = trim($etudiant->getPrenom() . ' ' . $etudiant->getNom());
                     } else {
                         $nom = $autre;
                     }
+                }
+                // Si le nom est vide, on affiche l'adresse mail
+                if ($nom == null || $nom == '') {
+                    $nom = $autre;
                 }
                 $conversations[$autre] = ['email' => $autre, 'nom' => $nom];
             }
         }
 
-        //La personne choisie dans l'adresse 
-        if (isset($_GET['email'])) {
+        // La personne choisie dans l'adresse
+        if (isset($_GET['email']) && is_string($_GET['email'])) {
             $emailChoisi = $_GET['email'];
         } else {
             $emailChoisi = '';
+        }
+        // Si aucune discussion n'est choisie, on ouvre la plus récente (la première de la liste)
+        if ($emailChoisi == '' && count($conversations) > 0) {
+            $premier = array_key_first($conversations);
+            header('Location: index.php?controller=messagerie&methode=lister&email=' . urlencode($premier));
+            exit;
         }
 
         $destinataireNom = '';
@@ -63,9 +78,8 @@ class ControllerMessagerie extends Controller
             } else {
                 $destinataireNom = $emailChoisi;
             }
-            $messages = $managerMessage->findConversation($userEmail, $emailChoisi) ;
+            $messages = $managerMessage->findConversation($userEmail, $emailChoisi);
         }
- 
 
         $template = $this->getTwig()->load('page_messagerie.html.twig');
         echo $template->render([
@@ -87,24 +101,36 @@ class ControllerMessagerie extends Controller
         }
         $userEmail = $_SESSION['login'];
 
-        if (isset($_POST['email_destinataire'])) {
+        if (isset($_POST['email_destinataire']) && is_string($_POST['email_destinataire'])) {
             $emailDestinataire = $_POST['email_destinataire'];
         } else {
             $emailDestinataire = '';
         }
-        if (isset($_POST['message'])) {
+        if (isset($_POST['message']) && is_string($_POST['message'])) {
             $texte = trim($_POST['message']);
         } else {
             $texte = '';
         }
 
-        if ($emailDestinataire != '' && $texte != '') {
-            $message = new Message($userEmail, $emailDestinataire, $texte);
-            $managerMessage = new MessageDAO($this->getPdo());
-            $managerMessage->insert($message);
+        // Le message doit avoir un destinataire (autre que soi), un texte non vide et de 1000 caractères au plus
+        if ($emailDestinataire != '' && $emailDestinataire != $userEmail && $texte != '' && mb_strlen($texte) <= 1000) {
+
+            // Le destinataire doit exister : une entreprise ou un étudiant
+            $managerEntreprise = new EntrepriseDAO($this->getPdo());
+            $managerEtudiant = new EtudiantDAO($this->getPdo());
+            $destinataireExiste = $managerEntreprise->findByEmail($emailDestinataire) != null
+                || $managerEtudiant->findByEmail($emailDestinataire) != null;
+
+            if ($destinataireExiste) {
+                $message = new Message($userEmail, $emailDestinataire, $texte);
+                $managerMessage = new MessageDAO($this->getPdo());
+                $managerMessage->insert($message);
+            }
         }
 
         header('Location: index.php?controller=messagerie&methode=lister&email=' . urlencode($emailDestinataire));
         exit;
     }
+
+    
 }
