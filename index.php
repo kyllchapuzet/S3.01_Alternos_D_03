@@ -29,6 +29,6 @@ try {
 
     $controller = ControllerFactory::getController($controllerName, $loader, $twig);
     $controller->call($methode);
-} catch (Exception $e) {
-    die('Erreur : ' . $e->getMessage());
+ } catch (Exception $e) {
+    die('Une erreur est survenue.');
 }

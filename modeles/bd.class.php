@@ -15,8 +15,8 @@ class Bd
             );
             $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
-            die("Connexion à la base de données échouée : " . $e->getMessage());
-        }
+            die('Connexion à la base de données impossible.');
+}
     }
 
     public static function getInstance(): Bd

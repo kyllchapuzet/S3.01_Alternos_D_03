@@ -2,17 +2,19 @@
 
 class Message
 {
+    private ?int $identifiant;
     private ?string $emailExpediteur;
     private ?string $emailDestinataire;
     private ?string $contenu;
     private ?string $dateEnvoi;
 
-    public function __construct(?string $emailExpediteur = null, ?string $emailDestinataire = null, ?string $contenu = null, ?string $dateEnvoi = null)
+    public function __construct(?string $emailExpediteur = null, ?string $emailDestinataire = null, ?string $contenu = null, ?string $dateEnvoi = null, ?int $identifiant = null)
     {
         $this->emailExpediteur = $emailExpediteur;
         $this->emailDestinataire = $emailDestinataire;
         $this->contenu = $contenu;
         $this->dateEnvoi = $dateEnvoi;
+        $this->identifiant = $identifiant;
     }
 
     public function getEmailExpediteur(): ?string
@@ -54,4 +56,13 @@ class Message
     {
         $this->dateEnvoi = $dateEnvoi;
     }
+    public function getIdMessage(): ?int
+{
+    return $this->identifiant;
+}
+
+public function setIdMessage(?int $idMessage): void
+{
+    $this->identifiant = $idMessage;
+}
 }

@@ -9,7 +9,7 @@ class Logement
     private string $emailProprio;
     private float $loyer;
 
-    public function __construct(int $pId = 0, string $pAdresse = "", string $pLienPhotos = "", string $pNumTelProprio = "", string $pEmailProprio = "", float $pLoyer = 0.0)
+    public function __construct(int $pId = 0, string $pAdresse = null, string $pLienPhotos = null, string $pNumTelProprio = null, string $pEmailProprio = null, float $pLoyer = 0.0)
     {
         $this->id = $pId;
         $this->adresse = $pAdresse;
