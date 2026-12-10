@@ -5,10 +5,10 @@ class Consulter
     private string $emailEtudiant;
     private string $identifiantLogement;
 
-    public function __construct(string $emailEtudiant = "", string $identifiantLogement = "")
+    public function __construct(string $emailEtudiant = null, string $identifiantLogement = null)
     {
-        $this->emailEtudiant = $pEmailEtudiant;
-        $this->identifiantLogement = $pIdentifiantLogement;
+        $this->emailEtudiant = $emailEtudiant;
+        $this->identifiantLogement = $identifiantLogement;
     }
     
     public function getemailEtudiant ()
@@ -16,9 +16,9 @@ class Consulter
         return $this->emailEtudiant;
     }
 
-    public function setemailEtudiant (string $pEmailEtudiant)
+    public function setemailEtudiant (string $emailEtudiant)
     {
-        $this->emailEtudiant = $pEmailEtudiant;
+        $this->emailEtudiant = $emailEtudiant;
     }
 
 
@@ -29,8 +29,8 @@ class Consulter
     }
 
 
-    public function setidentifiantLogement (string $pIdentifiantLogement)
+    public function setidentifiantLogement (string $identifiantLogement)
     {
-        $this->identifiantLogement = $pIdentifiantLogement;
+        $this->identifiantLogement = $identifiantLogement;
     }
 }
