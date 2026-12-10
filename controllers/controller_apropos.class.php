@@ -42,10 +42,9 @@ class ControllerAPropos extends Controller
             ]
         ];
 
-        // On prépare l'affichage de chaque membre : initiales et couleur du badge
         foreach ($equipe as $i => $membre) {
             $mots = explode(' ', trim($membre['nom']));//coupe la chaîne à chaque espace et renvoie un tableau.
-            $equipe[$i]['initiales'] = mb_strtoupper(mb_substr($mots[0], 0, 1) . mb_substr(end($mots), 0, 1)); //prend 1 caractère à partir de la position 0, donc la première lettre
+            $equipe[$i]['initiales'] = mb_strtoupper(mb_substr($mots[0], 0, 1) . mb_substr(end($mots), 0, 1)); //prend 1 caractère à partir de la position 0, donc la première lettre 
 
             if ($membre['role'] == 'Scrum Master') {
                 $equipe[$i]['couleur'] = 'text-bg-warning';
@@ -56,7 +55,7 @@ class ControllerAPropos extends Controller
             }
         }
 
-        $template = $this->getTwig()->load('aPropos.html.twig');
+        $template = $this->getTwig()->load('page_aPropos.html.twig');
         echo $template->render([
             'fonctionnalites' => $fonctionnalites,
             'equipe' => $equipe

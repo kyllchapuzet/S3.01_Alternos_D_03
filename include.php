@@ -39,3 +39,4 @@
     require_once 'controllers/controller.class.php';
     require_once 'controllers/controller_factory.class.php';
     require_once 'controllers/controller_messagerie.class.php';
+    require_once 'controllers/controller_apropos.class.php';
