@@ -34,6 +34,8 @@
     require_once 'modeles/entreprise.dao.php';
     require_once 'modeles/etudiant.class.php';
     require_once 'modeles/etudiant.dao.php';
+    require_once 'modeles/annonce.class.php';
+    require_once 'modeles/annonce.dao.php';
     require_once 'modeles/logement.class.php';
     require_once 'modeles/logement.dao.php';
     require_once 'modeles/adresse.class.php';
