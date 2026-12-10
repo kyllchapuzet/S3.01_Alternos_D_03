@@ -5,12 +5,18 @@ class Etudiant
     private ?string $email;
     private ?string $prenom;
     private ?string $nom;
+    private ?string $adresse;
+    private ?string $numTel;
+    private ?string $lienCV;
 
-    public function __construct(?string $email = null, ?string $prenom = null, ?string $nom = null)
+    public function __construct(?string $email = null, ?string $prenom = null, ?string $nom = null, ?string $adresse = null, ?string $numTel = null, ?string $lienCV = null)
     {
         $this->email = $email;
         $this->prenom = $prenom;
         $this->nom = $nom;
+        $this->adresse = $adresse;
+        $this->numTel = $numTel;
+        $this->lienCV = $lienCV;
     }
 
     public function getEmail(): ?string
@@ -41,5 +47,35 @@ class Etudiant
     public function setNom(?string $nom): void
     {
         $this->nom = $nom;
+    }
+
+    public function getAdresse(): ?string
+    {
+        return $this->adresse;
+    }
+
+    public function setAdresse(?string $adresse): void
+    {
+        $this->adresse = $adresse;
+    }
+
+    public function getNumTel(): ?string
+    {
+        return $this->numTel;
+    }
+
+    public function setNumTel(?string $numTel): void
+    {
+        $this->numTel = $numTel;
+    }
+
+    public function getLienCV(): ?string
+    {
+        return $this->lienCV;
+    }
+
+    public function setLienCV(?string $lienCV): void
+    {
+        $this->lienCV = $lienCV;
     }
 }

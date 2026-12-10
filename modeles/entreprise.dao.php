@@ -19,9 +19,9 @@ class EntrepriseDAO
         $this->pdo = $pdo;
     }
 
-    public function findByEmail(string $email): ?Entreprise
+        public function findByEmail(string $email): ?Entreprise
     {
-        $sql = "SELECT email, nom FROM Entreprise WHERE email = :email";
+        $sql = "SELECT email, nom, domaine, `nbEmployés`, description, logo FROM Entreprise WHERE email = :email";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([':email' => $email]);
         $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
@@ -32,11 +32,15 @@ class EntrepriseDAO
         return $this->hydrate($tableauAssoc);
     }
 
-    public function hydrate(array $tableauAssoc): ?Entreprise
+    public function hydrate(array $tableauAssoc): Entreprise
     {
         $entreprise = new Entreprise();
         $entreprise->setEmail($tableauAssoc['email']);
         $entreprise->setNom($tableauAssoc['nom']);
+        $entreprise->setDomaine($tableauAssoc['domaine']);
+        $entreprise->setNbEmployes($tableauAssoc['nbEmployés']);
+        $entreprise->setDescription($tableauAssoc['description']);
+        $entreprise->setLogo($tableauAssoc['logo']);
         return $entreprise;
     }
 }
