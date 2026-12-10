@@ -31,7 +31,7 @@ class LogementDao
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute();
         $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
-        $row = $pdoStatement->fetchAll();
+        $rows = $pdoStatement->fetchAll();
         $logements = [];
         foreach ($rows as $row) {
             $logements[] = $this->hydrate($row);
