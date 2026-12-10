@@ -10,14 +10,18 @@ class LogementDao
     }
 
 
-    public function find(int $id): Logement{
+    public function find(int $id): ?Logement{
         $sql = "SELECT * FROM Logement WHERE id = :id";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute(array(':id' => $id));
-        $pdoStatement->setFetchMode(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, 'Logement');
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
         $row = $pdoStatement->fetch();
-        $logement = new Logement($row['id'], $row['adresse'], $row['lienPhotos'], $row['numTelProprio'], $row['emailProprio'], $row['loyer']);
-        return $logement;
+
+        if ($row === false) {
+            return null;
+        }
+
+        return $this->hydrate($row);
     }
 
 
@@ -26,9 +30,13 @@ class LogementDao
         $sql = "SELECT * FROM Logement";
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute();
-        $pdoStatement->setFetchMode(PDO::FETCH_CLASS | PDO::FETCH_PROPS_LATE, 'Logement');
-        $tableau = $pdoStatement->fetchAll();
-        return $tableau;
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $row = $pdoStatement->fetchAll();
+        $logements = [];
+        foreach ($rows as $row) {
+            $logements[] = $this->hydrate($row);
+        }
+        return $logements;
     }
 
     public function insert(Logement $logement): void
@@ -68,17 +76,17 @@ class LogementDao
         $pdoStatement->execute([':id' => $id]);
     }
 
-        public function hydrate(array $tableauAssoc): ?Logement
-    {
-        $logement = new Logement();
-        $logement->setId($tableauAssoc['id']);
-        $logement->setAdresse($tableauAssoc['adresse']);
-        $logement->setLienPhotos($tableauAssoc['lienPhotos']);
-        $logement->setNumTelProprio($tableauAssoc['numTelProprio']);
-        $logement->setEmailProprio($tableauAssoc['emailProprio']);
-        $logement->setLoyer($tableauAssoc['loyer']);
-        return $logement;
-    }
+public function hydrate(array $row): Logement
+{
+    return new Logement(
+        $row['id'],
+        $row['adresse'],
+        $row['lienPhotos'],
+        $row['numTelProprio'],
+        $row['emailProprio'],
+        (float) $row['loyer']
+    );
+}
 
     public function getPdo(): ?PDO
     {

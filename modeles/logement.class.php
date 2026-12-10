@@ -29,52 +29,54 @@ class Logement
         $this->id = $id;
     }
 
-
-
-    public function getEmailExpediteur(): string
+    public function getAdresse(): string
     {
-        return $this->emailExpediteur;
+        return $this->adresse;
     }
 
-    public function setEmailExpediteur(string $emailExpediteur): void
+    public function setAdresse(string $adresse): void
     {
-        $this->emailExpediteur = $emailExpediteur;
+        $this->adresse = $adresse;
     }
 
-
-
-    public function getIdDestinataire(): int
+    public function getLienPhotos(): string
     {
-        return $this->emailDestinataire;
+        return $this->lienPhotos;
     }
 
-    public function setIdDestinataire(string $emailDestinataire): void
+    public function setLienPhotos(string $lienPhotos): void
     {
-        $this->emailDestinataire = $emailDestinataire;
+        $this->lienPhotos = $lienPhotos;
     }
 
-
-
-    public function getContenu(): string
+    public function getNumTelProprio(): string
     {
-        return $this->contenu;
+        return $this->numTelProprio;
     }
 
-    public function setContenu(string $contenu): void
+    public function setNumTelProprio(string $numTelProprio): void
     {
-        $this->contenu = $contenu;
+        $this->numTelProprio = $numTelProprio;
     }
 
-
-
-    public function getDateEnvoi(): string
+    public function getEmailProprio(): string
     {
-        return $this->dateEnvoi;
+        return $this->emailProprio;
     }
 
-    public function setDateEnvoi(string $dateEnvoi): void
+    public function setEmailProprio(string $emailProprio): void
     {
-        $this->dateEnvoi = $dateEnvoi;
+        $this->emailProprio = $emailProprio;
+    }
+
+    public function getLoyer(): float
+    {
+        return $this->loyer;
+    }
+
+    public function setLoyer(float $loyer): void
+    {
+        $this->loyer = $loyer;
     }
 
 }
