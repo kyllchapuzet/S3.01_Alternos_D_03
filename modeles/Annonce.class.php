@@ -1,4 +1,13 @@
 <?php
+
+/**
+ * Classe Annonce
+ *
+ * Cette classe représente une annonce publiée sur l'application Alternos.
+ * Elle permet de gérer les informations principales d'une offre, telles que
+ * son titre, sa description, son salaire, son type de contrat, sa disponibilité,
+ * l'entreprise qui la publie et l'adresse associée.
+ */
 class Annonce{
 
     // Attributs
@@ -11,7 +20,22 @@ class Annonce{
     private string $emailEntreprise; // email de l'entreprise
     private string $idAdresse; // identifiant de l'adresse
 
-    // Constructeur de l'annonce et chargement des attributs
+    /**
+     * Constructeur
+     *
+     * Le constructeur initialise tous les attributs de l'annonce au moment
+     * de sa création. Il reçoit toutes les informations nécessaires à partir
+     * desquelles l'objet annonce est construit.
+     *
+     * @param string $pIdentifiant Identifiant de l'annonce
+     * @param string $pTitre Titre de l'annonce
+     * @param string $pDescription Description de l'annonce
+     * @param int $pSalaire Salaire proposé par l'annonce
+     * @param string $pTypeDeContrat Type de contrat de l'annonce
+     * @param bool $pEstDisponible Disponibilité de l'annonce
+     * @param string $pEmailEntreprise Adresse email de l'entreprise
+     * @param string $pIdAdresse Identifiant de l'adresse
+     */
     public function __construct(string $pIdentifiant, string $pTitre, string $pDescription, int $pSalaire, string $pTypeDeContrat, bool $pEstDisponible, string $pEmailEntreprise, string $pIdAdresse){
         $this->identifiant = $pIdentifiant;
         $this->titre = $pTitre;
@@ -28,57 +52,72 @@ class Annonce{
     ***********************************************************************************************************/
 
     /**
-     * Getters de l'annonce
+     * Getter pour l'identifiant
+     *
+     * @return string Identifiant de l'annonce.
      */
-
     public function getIdentifiant(): string{
         return $this->identifiant;
     }
 
     /**
-     * Getters de l'annonce
+     * Getter pour le titre
+     *
+     * @return string Titre de l'annonce.
      */
     public function getTitre(): string{
         return $this->titre;
     }
 
     /**
-     * Getters de la description de l'annonce
+     * Getter pour la description
+     *
+     * @return string Description de l'annonce.
      */
     public function getDescription(): string{
         return $this->description;
-    }   
+    }
 
     /**
-     * Getters du salaire de l'annonce
+     * Getter pour le salaire
+     *
+     * @return int Salaire proposé par l'annonce.
      */
     public function getSalaire(): int{
         return $this->salaire;
     }
 
     /**
-     * Getters du type de contrat de l'annonce
+     * Getter pour le type de contrat
+     *
+     * @return string Type de contrat de l'annonce.
      */
     public function getTypeDeContrat(): string{
         return $this->typeDeContrat;
     }
 
     /**
-     * Getters de la disponibilité de l'annonce
+     * Getter pour la disponibilité
+     *
+     * @return bool Indique si l'annonce est disponible.
      */
     public function getEstDisponible(): bool{
         return $this->estDisponible;
-    }   
+    }
 
     /**
-     * Getters de l'email de l'entreprise
+     * Getter pour l'email de l'entreprise
+     *
+     * @return string Adresse email de l'entreprise.
      */
     public function getEmailEntreprise(): string{
         return $this->emailEntreprise;
-    }   
+    }
 
     /**
-     * Getters de l'identifiant de l'adresse
+     * Getter pour l'identifiant de l'adresse
+     *
+     * @return string Identifiant de l'adresse de l'annonce.
      */
     public function getIdAdresse(): string{
         return $this->idAdresse;
@@ -89,56 +128,72 @@ class Annonce{
     ************************************************************************************************************/
 
     /**
-     * Setters de l'identifiant de l'annonce
+     * Setter pour l'identifiant
+     *
+     * @param string $pIdentifiant Identifiant de l'annonce.
      */
     public function setIdentifiant(string $pIdentifiant): void{
         $this->identifiant = $pIdentifiant;
     }
 
     /**
-     * Setters du titre de l'annonce
+     * Setter pour le titre
+     *
+     * @param string $pTitre Titre de l'annonce.
      */
     public function setTitre(string $pTitre): void{
         $this->titre = $pTitre;
     }
 
     /**
-     * Setters de la description de l'annonce
+     * Setter pour la description
+     *
+     * @param string $pDescription Description de l'annonce.
      */
     public function setDescription(string $pDescription): void{
         $this->description = $pDescription;
     }
 
     /**
-     * Setters du salaire de l'annonce
+     * Setter pour le salaire
+     *
+     * @param int $pSalaire Salaire proposé par l'annonce.
      */
     public function setSalaire(int $pSalaire): void{
         $this->salaire = $pSalaire;
     }
 
     /**
-     * Setters du type de contrat de l'annonce
+     * Setter pour le type de contrat
+     *
+     * @param string $pTypeDeContrat Type de contrat de l'annonce.
      */
     public function setTypeDeContrat(string $pTypeDeContrat): void{
         $this->typeDeContrat = $pTypeDeContrat;
     }
 
     /**
-     * Setters de la disponibilité de l'annonce
+     * Setter pour la disponibilité
+     *
+     * @param bool $pEstDisponible Indique si l'annonce est disponible.
      */
     public function setEstDisponible(bool $pEstDisponible): void{
         $this->estDisponible = $pEstDisponible;
     }
 
     /**
-     * Setters de l'email de l'entreprise
+     * Setter pour l'email de l'entreprise
+     *
+     * @param string $pEmailEntreprise Adresse email de l'entreprise.
      */
     public function setEmailEntreprise(string $pEmailEntreprise): void{
         $this->emailEntreprise = $pEmailEntreprise;
     }
 
     /**
-     * Setters de l'identifiant de l'adresse
+     * Setter pour l'identifiant de l'adresse
+     *
+     * @param string $pIdAdresse Identifiant de l'adresse de l'annonce.
      */
     public function setIdAdresse(string $pIdAdresse): void{
         $this->idAdresse = $pIdAdresse;
