@@ -131,4 +131,6 @@ class ControllerMessagerie extends Controller
         header('Location: index.php?controller=messagerie&methode=lister&email=' . urlencode($emailDestinataire));
         exit;
     }
+
+    
 }
