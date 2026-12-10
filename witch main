@@ -1,0 +1,170 @@
+[1mdiff --git a/include.php b/include.php[m
+[1mindex 014c3c2..06fb55a 100644[m
+[1m--- a/include.php[m
+[1m+++ b/include.php[m
+[36m@@ -38,4 +38,5 @@[m
+     // Les contrôleurs (la classe mère AVANT ses enfants)[m
+     require_once 'controllers/controller.class.php';[m
+     require_once 'controllers/controller_factory.class.php';[m
+[31m-    require_once 'controllers/controller_messagerie.class.php';[m
+\ No newline at end of file[m
+[32m+[m[32m    require_once 'controllers/controller_messagerie.class.php';[m
+[32m+[m[32m    require_once 'controllers/controller_apropos.class.php';[m
+\ No newline at end of file[m
+[1mdiff --git a/templates/base_template.html.twig b/templates/base_template.html.twig[m
+[1mindex f365dc5..7fb3c42 100644[m
+[1m--- a/templates/base_template.html.twig[m
+[1m+++ b/templates/base_template.html.twig[m
+[36m@@ -1,143 +1,9 @@[m
+[31m-{% block header %}[m
+[31m-<!DOCTYPE html>[m
+[31m-<html lang="en">[m
+[31m-<head>[m
+[31m-    <meta charset="UTF-8">[m
+[31m-    <meta name="viewport" content="width=device-width, initial-scale=1.0">[m
+[31m-    <title>{% block title %}{% endblock %}</title>[m
+[31m-    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css">[m
+[31m-    <script type="module" src="node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>[m
+[31m-    <meta http-equiv="refresh" content="30">[m
+[31m-</head>[m
+[31m-[m
+[31m-<body class="container ">[m
+[31m-    <nav class="navbar sm:navbar-expand bg-1 fg-2 rounded">[m
+[31m-  <div class="container-fluid">[m
+[31m-    <a class="navbar-brand" href="index.php">[m
+[31m-      <img src="images/logoAlternos.png" alt="Logo Alternos" width="163" height="54" class="d-inline-block align-text-top">[m
+[31m-    </a>[m
+[31m-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">[m
+[31m-      <span class="navbar-toggler-icon" aria-hidden="true"></span>[m
+[31m-    </button>[m
+[31m-    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNav" aria-labelledby="navbarNavLabel">[m
+[31m-      <div class="drawer-header">[m
+[31m-        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>[m
+[31m-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>[m
+[31m-      </div>[m
+[31m-      <div class="drawer-body">[m
+[31m-        <ul class="navbar-nav">[m
+[31m-          <li class="nav-item">[m
+[31m-            <a class="nav-link active" aria-current="page" href="rechercherEntreprise.php">Rechercher une entreprise</a>[m
+[31m-          </li>[m
+[31m-          <li class="nav-item">[m
+[31m-            <a class="nav-link active" aria-current="page" href="aidesFinancieres.php">Consulter mes aides finacières</a>[m
+[31m-          </li>[m
+[31m-          <li class="nav-item">[m
+[31m-            <a class="nav-link" href="index.php?controller=messagerie&methode=lister">Messagerie</a>[m
+[31m-          </li>[m
+[31m-          <li class="nav-item">[m
+[31m-            <a class="nav-link" href="aPropos.php">A propos</a>[m
+[31m-          </li>[m
+[31m-        </ul>[m
+[31m-        [m
+[31m-      </div>[m
+[31m-    </dialog>[m
+[31m-    <div class="d-flex align-items-center gap-3 ms-auto">[m
+[31m-            {% if session.login is defined %}[m
+[31m-              <div data-bs-theme="blue">[m
+[31m-                <button visually-hidden="true" class="btn btn-icon rounded-circle" type="button" data-bs-toggle="menu" data-bs-target="#menu-1" aria-controls="menu-1" aria-expanded="false" aria-label="Toggle menu">[m
+[31m-                  <span class="avatar theme-primary">[m
+[31m-                    {{ session.login|slice(0, 2)|upper }}[m
+[31m-                  </span>[m
+[31m-                </button>[m
+[31m-                <div class="menu">[m
+[31m-                  <a class="menu-item active" href="#">Mon compte</a>[m
+[31m-                  <a class="menu-item fg-danger" href="logout.php"><strong>Se déconnecter</strong></a>[m
+[31m-                </div>[m
+[31m-              </div>[m
+[31m-            {% else %}[m
+[31m-              <a class="nav-link" href="pageConnexion.php"><strong>Se connecter</strong></a>[m
+[31m-            {% endif %}[m
+[31m-    </div>[m
+[31m-  </div>[m
+[31m-</nav>[m
+[31m-{% endblock %}[m
+[31m-[m
+[31m-[m
+[32m+[m[32m{% extends "base_template.html.twig" %}[m
+[32m+[m[32m{% block title %} À propos {% endblock %}[m
+ {% block content %}[m
+[31m-{% endblock %}[m
+[31m-[m
+[31m-[m
+[31m-{% block footer %}[m
+[31m-[m
+[31m-<!-- Footer -->[m
+[31m-<footer class="text-center text-lg-start bg-body-tertiary text-muted">[m
+[31m-[m
+[31m-  <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom"> </section>[m
+[31m-  <!-- Section: Social media -->[m
+[31m-[m
+[31m-  <!-- Section: Links  -->[m
+[31m-  <section class="">[m
+[31m-    <div class="container text-center text-md-start mt-5">[m
+[31m-      <!-- Grid row -->[m
+[31m-      <div class="row mt-3">[m
+[31m-        <!-- Grid column -->[m
+[31m-        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">[m
+[31m-          <!-- Content -->[m
+[31m-          <h6 class="text-uppercase fw-bold mb-4">[m
+[31m-            <i class="fas fa-gem me-3"></i>Alternos[m
+[31m-          </h6>[m
+[31m-          <p>[m
+[31m-            Notre projet est une application Web qui agit comme un réseau social. Notre idée est simple : c'est un outil qui permet de mettre en relation des étudiants et des entreprises dans le but de trouver un stage ou bien une alternance.[m
+[31m-          </p>[m
+[31m-        </div>[m
+[31m-        <!-- Grid column -->[m
+[31m-[m
+[31m-        <!-- Grid column -->[m
+[31m-        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">[m
+[31m-          <!-- Links -->[m
+[31m-          <h6 class="text-uppercase fw-bold mb-4">[m
+[31m-            Créateurs du site[m
+[31m-          </h6>[m
+[31m-          <p>[m
+[31m-            <a href="https://github.com/kyllchapuzet" class="text-reset">CHAPUZET Kyllian | </a>[m
+[31m-            <a href="https://github.com/cesatetor-droid" class="text-reset">CESAT Etor | </a>[m
+[31m-            <a href="https://github.com/BaroanClement" class="text-reset">BAROAN Clément | </a>[m
+[31m-            <a href="https://github.com/guillcyprien-ux" class="text-reset">GUILLOT Cyprien | </a>[m
+[31m-            <a href="https://github.com/MHILD001" class="text-reset">HILD Maxime | </a>[m
+[31m-            <a href="https://github.com/JohanD64" class="text-reset">DUMAS Johan | </a>[m
+[31m-          </p>[m
+[31m-        </div>[m
+[31m-        <!-- Grid column -->[m
+[31m-[m
+[31m-        <!-- Grid column -->[m
+[31m-        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">[m
+[31m-          <!-- Links -->[m
+[31m-          <h6 class="text-uppercase fw-bold mb-4">[m
+[31m-            Liens utiles[m
+[31m-          </h6>[m
+[31m-          <p>[m
+[31m-            <a href="#!" class="text-reset">Politique de confidentialité</a>[m
+[31m-          </p>[m
+[31m-          <p>[m
+[31m-            <a href="#!" class="text-reset">Conditions d'utilisation</a>[m
+[31m-          </p>[m
+[31m-          <p>[m
+[31m-            <a href="#!" class="text-reset">Gérer les cookies</a>[m
+[31m-          </p>[m
+[31m-        </div>[m
+[31m-        [m
+[31m-      </div>[m
+[31m-      <!-- Grid row -->[m
+[31m-    </div>[m
+[31m-  </section>[m
+[31m-  [m
+[31m-  <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">[m
+[31m-    © 2026 Copyright: <strong>Alternos</strong>[m
+[31m-  </div>[m
+[31m-</footer>[m
+[31m-[m
+[31m-{% endblock %}[m
+[31m-[m
+[31m-</body>[m
+[31m-</html>[m
+[32m+[m[32m<div class="container my-4">[m
+[32m+[m[32m  <h1>Test</h1>[m
+[32m+[m[32m  {% for f in fonctionnalites %}<p>{{ f.titre }}</p>{% endfor %}[m
+[32m+[m[32m  {% for m in equipe %}<p>{{ m.nom }} {{ m.initiales }}</p>{% endfor %}[m
+[32m+[m[32m</div>[m
+[32m+[m[32m{% endblock %}[m
+\ No newline at end of file[m
