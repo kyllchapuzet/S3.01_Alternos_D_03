@@ -27,13 +27,19 @@
     $twig->addGlobal('session', $_SESSION);
 
     // Les modèles
-    require_once 'modele/bd.class.php';
-    require_once 'modele/message.class.php';
-    require_once 'modele/message_dao.class.php';
-    require_once 'modele/entreprise.class.php';
-    require_once 'modele/entreprise_dao.class.php';
-    require_once 'modele/etudiant.class.php';
-    require_once 'modele/etudiant_dao.class.php';
+    require_once 'modeles/bd.class.php';
+    require_once 'modeles/message.class.php';
+    require_once 'modeles/message.dao.php';
+    require_once 'modeles/entreprise.class.php';
+    require_once 'modeles/entreprise.dao.php';
+    require_once 'modeles/etudiant.class.php';
+    require_once 'modeles/etudiant.dao.php';
+    require_once 'modeles/annonce.class.php';
+    require_once 'modeles/annonce.dao.php';
+    require_once 'modeles/logement.class.php';
+    require_once 'modeles/logement.dao.php';
+    require_once 'modeles/adresse.class.php';
+    require_once 'modeles/adresse.dao.php';
 
     // Les contrôleurs (la classe mère AVANT ses enfants)
     require_once 'controllers/controller.class.php';
