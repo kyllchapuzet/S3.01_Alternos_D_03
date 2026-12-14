@@ -1,5 +1,5 @@
 {% extends "base_template.html.twig" %}
-
+{% block title %} Messagerie {% endblock %}
 {% block content %}
 <div class="container my-4">
   <div class="row g-3">
@@ -53,7 +53,7 @@
               <div class="mb-3 text-start">
                 <div class="small text-muted mb-1">{{ destinataire_nom }} • {{ msg.dateEnvoi|date('d/m/Y H:i') }}</div>
                 <div class="p-3 bg-white border rounded d-inline-block text-dark" style="max-width: 80%;">
-                  {{ msg.Contenu }}
+                  {{ msg.contenu }}
                 </div>
               </div>
             {% endif %}
@@ -68,7 +68,7 @@
         <div class="card-footer bg-white">
           <form method="POST" action="index.php?controller=messagerie&methode=envoyer" class="d-flex gap-2">
             <input type="hidden" name="email_destinataire" value="{{ email_choisi }}">
-            <input type="text" name="message" class="form-control" placeholder="Écrivez votre message..." required>
+            <input type="text" name="message" class="form-control" maxlength="1000" placeholder="Écrivez votre message..." required>
             <button type="submit" class="btn btn-primary">Envoyer</button>
           </form>
         </div>
@@ -79,14 +79,5 @@
   </div>
 </div>
 
-
-
-
-<script>
-    // Au chargement de la page, on descend tout en bas de la conversation
-    const zoneMessages = document.getElementById('zone-messages');
-    if (zoneMessages) {
-        zoneMessages.scrollTop = zoneMessages.scrollHeight;
-    }
-</script>
+<script src="JS/messagerie.js"></script>
 {% endblock %}
