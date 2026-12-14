@@ -13,7 +13,6 @@ class ControllerAuthentification extends Controller
             return;
         }
 
-        
 
         $authentifie = false;
 
@@ -61,6 +60,37 @@ class ControllerAuthentification extends Controller
         echo $this->getTwig()->render('pageConnexion.html.twig', [
             'erreur' => $message,
             'statut' => $_SESSION['statut'] ?? null,
+            'successMessage' => null
+        ]);
+    }
+
+    public function afficher(): void
+    {
+        if (isset($_GET['retour'])) {
+            unset($_SESSION['statut']);
+        }
+
+        echo $this->getTwig()->render('pageConnexion.html.twig', [
+            'erreur' => null,
+            'statut' => $_SESSION['statut'] ?? null,
+            'successMessage' => null
+        ]);
+    }
+
+    public function choisirStatut(): void
+    {
+        $statut = $_POST['statut'] ?? null;
+
+        if (!in_array($statut, ['etudiant', 'entreprise'], true)) {
+            $this->afficherErreur("Veuillez choisir le type de compte.");
+            return;
+        }
+
+        $_SESSION['statut'] = $statut;
+
+        echo $this->getTwig()->render('pageConnexion.html.twig', [
+            'erreur' => null,
+            'statut' => $statut,
             'successMessage' => null
         ]);
     }
