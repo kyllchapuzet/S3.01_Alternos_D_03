@@ -5,7 +5,7 @@ class Consulter
     private string $emailEtudiant;
     private string $identifiantLogement;
 
-    public function __construct(string $emailEtudiant = null, string $identifiantLogement = null)
+    public function __construct(string $emailEtudiant, string $identifiantLogement)
     {
         $this->emailEtudiant = $emailEtudiant;
         $this->identifiantLogement = $identifiantLogement;
