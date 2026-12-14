@@ -4,11 +4,7 @@
     //Ajout de l'autoload de composer
     require_once 'vendor/autoload.php';
 
-<<<<<<< HEAD
-    //Import de la classe Yaml (nécessite l'installation de symfony/yaml via Composer) -->
-=======
     //Import de la classe Yaml (nécessite l'installation de symfony/yaml via Composer)
->>>>>>> 0d2c739acd450c481d37f98457ebfb4777dda906
     use Symfony\Component\Yaml\Yaml;
 
     // Charger le fichier de configuration YAML
