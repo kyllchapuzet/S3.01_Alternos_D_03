@@ -1,7 +1,21 @@
 <?php
 
+/**
+ * Contrôleur responsable de l'authentification des utilisateurs.
+ *
+ * Cette classe gère l'affichage de la page de connexion, le choix du statut,
+ * la vérification des identifiants et la déconnexion.
+ */
 class ControllerAuthentification extends Controller
 {
+    /**
+     * Authentifie un étudiant ou une entreprise.
+     *
+     * Récupère les identifiants soumis par le formulaire, vérifie leur présence,
+     * puis utilise le DAO correspondant au statut enregistré en session.
+     *
+     * @return void
+     */
     public function authentifier(): void
     {
         $email = trim($_POST['login'] ?? '');
@@ -50,6 +64,12 @@ class ControllerAuthentification extends Controller
         exit;
     }
 
+    /**
+     * Affiche la page de connexion avec un message d'erreur.
+     *
+     * @param string $message Message d'erreur à transmettre au template.
+     * @return void
+     */
     private function afficherErreur(string $message): void
     {
         echo $this->getTwig()->render('pageConnexion.html.twig', [
@@ -59,6 +79,14 @@ class ControllerAuthentification extends Controller
         ]);
     }
 
+    /**
+     * Affiche la page de connexion.
+     *
+     * Supprime le statut enregistré en session lorsque l'utilisateur demande
+     * à revenir à l'étape précédente.
+     *
+     * @return void
+     */
     public function afficher(): void
     {
         if (isset($_GET['retour'])) {
@@ -72,6 +100,14 @@ class ControllerAuthentification extends Controller
         ]);
     }
 
+    /**
+     * Traite le statut choisi par l'utilisateur.
+     *
+     * Vérifie que le statut vaut « etudiant » ou « entreprise », puis l'enregistre
+     * en session et affiche la page de connexion correspondante.
+     *
+     * @return void
+     */
     public function choisirStatut(): void
     {
         $statut = $_POST['statut'] ?? null;
@@ -92,6 +128,14 @@ class ControllerAuthentification extends Controller
         
     }
 
+    /**
+     * Déconnecte l'utilisateur courant.
+     *
+     * Supprime toutes les données de session, détruit la session puis redirige
+     * l'utilisateur vers la page d'accueil.
+     *
+     * @return void
+     */
     public function deconnexion(): void
     {
         session_unset();
