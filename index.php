@@ -13,11 +13,13 @@ if (isset($_GET['methode'])) {
     $methode = '';
 }
 
-// Aucun paramètre : page d'accueil
+
 if ($controllerName == '' && $methode == '') {
-    echo $twig->render('index.html.twig');
+    header('Location: index.php?controller=accueil&methode=afficher');
     exit;
 }
+
+
 
 try {
     if ($controllerName == '') {
