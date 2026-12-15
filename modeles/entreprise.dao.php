@@ -85,7 +85,7 @@ class EntrepriseDAO
 
     public function findInformationsEntreprise(string $email): ?array
     {
-        $sql = "SELECT Entreprise.*, Adresse.Latitude, Adresse.Longitude
+        $sql = "SELECT Entreprise.*, Adresse.latitude, Adresse.longitude
                 FROM Entreprise
                 INNER JOIN Annonce ON Entreprise.email = Annonce.emailEntreprise
                 INNER JOIN Adresse ON Annonce.idAdresse = Adresse.id

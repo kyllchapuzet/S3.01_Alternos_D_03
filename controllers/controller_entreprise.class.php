@@ -1,9 +1,9 @@
 <?php
 
 class ControllerEntreprise extends Controller{
-    public function __construct(\Twig\Environment $twig, \Twig\Loader\FilesystemLoader $loader)(
-        parent::__construct($twig, $loader);
-    )
+    public function __construct(\Twig\Loader\FilesystemLoader $loader, \Twig\Environment $twig){
+        parent::__construct($loader, $twig);
+    }
 
     public function afficher(){
         //recupération de l'email de l'entreprise
