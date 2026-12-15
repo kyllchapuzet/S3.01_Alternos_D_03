@@ -11,7 +11,7 @@ class ControllerEntreprise extends Controller{
 
         //recupération des informations de l'entreprise
         $managerEntreprise = new EntrepriseDAO($this->getPdo());
-        $entreprise = $managerEntreprise->findInformations($mailEntreprise);
+        $entreprise = $managerEntreprise->findInformationsEntreprise($mailEntreprise);
 
         //Choix du template
         $template = $this->getTwig()->load('pageInformationEntreprise.html.twig');
