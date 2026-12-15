@@ -90,4 +90,12 @@ class ControllerAuthentification extends Controller
             $this->afficherErreur("Statut invalide.");
         }
     }
+
+    public function deconnexion(): void
+    {
+        session_unset();
+        session_destroy();
+        header('Location: index.php');
+        exit;
+    }
 }
