@@ -2,6 +2,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+   <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1SDNK8ZKTZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-1SDNK8ZKTZ');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% endblock %}</title>
@@ -36,7 +45,7 @@
             <a class="nav-link" href="index.php?controller=messagerie&methode=lister">Messagerie</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="aPropos.php">A propos</a>
+            <a class="nav-link" href="index.php?controller=apropos&methode=afficher">A propos</a>
           </li>
         </ul>
         

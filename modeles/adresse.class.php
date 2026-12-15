@@ -1,9 +1,8 @@
-<!-- Description : Classe adresse, qui est un attribut de plusieurs autres objets -->
-<!-- Auteur de la dernière modification : Hild Maxime -->
-<!-- Date de la dernière modification : 10/12/2026 -->
-
-
 <?php
+
+// Description : Classe adresse, qui est un attribut de plusieurs autres objets
+// Auteur de la dernière modification : Hild Maxime
+// Date de la dernière modification : 10/12/2026
 
 class Adresse
 {
@@ -16,7 +15,7 @@ class Adresse
     private ?string $departement;
 
     
-    public function __construct(?int $pId = null, ?float $pLongitude = null, ?float $pLatitude = null, ?int $pNumero = null, ?string $pRue = null, ?string $pVille = null, ?string $pDepartement = null)
+    public function __construct(?int $pId, ?float $pLongitude, ?float $pLatitude, ?int $pNumero, ?string $pRue, ?string $pVille, ?string $pDepartement)
     {
         $this->id = $pId;
         $this->longitude = $pLongitude;

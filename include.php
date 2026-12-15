@@ -48,3 +48,5 @@
     require_once 'controllers/controller_factory.class.php';
     require_once 'controllers/controller_messagerie.class.php';
     require_once 'controllers/controller_aidesFinancieres.class.php';
+    require_once 'controllers/controller_accueil.class.php';
+    require_once 'controllers/controller_apropos.class.php';
