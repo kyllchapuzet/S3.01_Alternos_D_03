@@ -1,5 +1,5 @@
 <?php
-class ControllerPageHTML extends Controller
+class ControllerAffichagePageSimple extends Controller
 {
     public function __construct(\Twig\Loader\FilesystemLoader $loader, \Twig\Environment $twig)
     {
