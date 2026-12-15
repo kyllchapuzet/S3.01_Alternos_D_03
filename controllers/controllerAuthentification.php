@@ -25,7 +25,7 @@ class ControllerAuthentification extends Controller
                     return;
                 }
 
-                $authentifie = $dao->authentifier($email, $motDePasse);
+                $authentifie = $dao->verifieCorrespondance($email, $motDePasse);
                 break;
 
             case 'entreprise':
@@ -36,12 +36,9 @@ class ControllerAuthentification extends Controller
                     return;
                 }
 
-                $authentifie = $dao->authentifier($email, $motDePasse);
+                $authentifie = $dao->verifieCorrespondance($email, $motDePasse);
                 break;
 
-            default:
-                $this->afficherErreur("Veuillez choisir le type de compte.");
-                return;
         }
 
         if (!$authentifie) {
@@ -81,17 +78,16 @@ class ControllerAuthentification extends Controller
     {
         $statut = $_POST['statut'] ?? null;
 
-        if (!in_array($statut, ['etudiant', 'entreprise'], true)) {
-            $this->afficherErreur("Veuillez choisir le type de compte.");
-            return;
-        }
-
-        $_SESSION['statut'] = $statut;
+        if ($statut == 'etudiant' || $statut == 'entreprise') {
+            $_SESSION['statut'] = $statut;
 
         echo $this->getTwig()->render('pageConnexion.html.twig', [
             'erreur' => null,
             'statut' => $statut,
             'successMessage' => null
         ]);
+        } else {
+            $this->afficherErreur("Statut invalide.");
+        }
     }
 }
