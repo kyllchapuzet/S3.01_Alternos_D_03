@@ -13,7 +13,6 @@ class ControllerAuthentification extends Controller
             return;
         }
 
-
         $authentifie = false;
 
         switch ($statut) {
@@ -38,7 +37,6 @@ class ControllerAuthentification extends Controller
 
                 $authentifie = $dao->verifieCorrespondance($email, $motDePasse);
                 break;
-
         }
 
         if (!$authentifie) {
@@ -79,16 +77,19 @@ class ControllerAuthentification extends Controller
         $statut = $_POST['statut'] ?? null;
 
         if ($statut == 'etudiant' || $statut == 'entreprise') {
-            $_SESSION['statut'] = $statut;
-
-        echo $this->getTwig()->render('pageConnexion.html.twig', [
+            echo $this->getTwig()->render('pageConnexion.html.twig', [
             'erreur' => null,
             'statut' => $statut,
             'successMessage' => null
         ]);
-        } else {
-            $this->afficherErreur("Statut invalide.");
+            
+           $_SESSION['statut'] = $statut;
         }
+
+        else {
+            $this->afficherErreur("Statut invalide. Veuillez choisir 'etudiant' ou 'entreprise'.");
+        }
+        
     }
 
     public function deconnexion(): void
