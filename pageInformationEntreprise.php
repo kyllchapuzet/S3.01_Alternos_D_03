@@ -6,7 +6,7 @@ require_once "include.php";
 $mailEntreprise = $_GET['email'];
 
 //Connexion à la base de données
-$pdo = new PDO('mysql:host=lakartxela.iutbayonne.univ-pau.fr;dbname=mhild001_bd;charset=utf8', 'mhild001_bd', 'mhild001_bd');
+$pdo = new PDO("mysql:host={$GLOBALS['config']['bd']['host']};dbname={$GLOBALS['config']['bd']['name']}", $GLOBALS['config']['bd']['user'], $GLOBALS['config']['bd']['password']);
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 //Récupéation des informations de l'entreprise à partir de la base de données
