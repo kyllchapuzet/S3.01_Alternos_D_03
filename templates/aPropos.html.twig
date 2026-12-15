@@ -1,119 +1,101 @@
 {% extends "base_template.html.twig" %}
 
+{% block title %} Créer une annonce {% endblock %}
+
 {% block content %}
-  <div class="container my-4">
+<div class="container my-3 my-md-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
 
-    <!-- ===== BANDEAU DE PRÉSENTATION ===== -->
-    <section class="bg-primary bg-gradient text-white text-center rounded-4 shadow p-4 p-md-5 mb-5">
-      <div class="bg-white rounded-4 d-inline-block p-3 mb-4">
-        <img
-          src="images/logo_alternos.png"
-          alt="Logo Alternos : le lien pro qu'il te faut !"
-          class="img-fluid d-block mx-auto"
-          style="max-width: 400px;"
-        >
-      </div>
-      <h1 class="display-5 fw-bold">À propos d'Alternos</h1>
-      <p class="lead mx-auto mb-0" style="max-width: 700px;">
-        Une application web de mise en relation entre étudiants et entreprises
-        en recherche d'alternants ou de stagiaires.
-      </p>
-    </section>
-
-    <!-- ===== NOTRE IDÉE ===== -->
-    <section class="row align-items-center g-4 mb-5">
-      <div class="col-md-8">
-        <h3 class="fw-bold border-start border-primary border-4 ps-3 mb-3">Notre idée</h3>
-        <p>
-          Alternos agit comme un réseau social professionnel. Notre idée est simple :
-          créer un outil qui répond aux vrais besoins des utilisateurs.
-        </p>
-        <p class="mb-0">
-          Étudiants et recruteurs peuvent s'envoyer des offres et des CV, et discuter
-          en direct via une messagerie pour trouver une alternance ou un stage.
-        </p>
-      </div>
-      <div class="col-md-4">
-        <div class="card border-0 bg-primary-subtle text-center p-4">
-          <div class="display-4">🎓 🤝 🏢</div>
-          <div class="fw-semibold text-primary-emphasis mt-2">
-            Étudiants et entreprises, enfin connectés
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== FONCTIONNALITÉS ===== -->
-    <section class="mb-5">
-      <h3 class="fw-bold border-start border-primary border-4 ps-3 mb-4">Nos fonctionnalités</h3>
-
-      <div class="row g-4">
-        {% for f in fonctionnalites %}
-          <div class="col-md-6 col-lg-4">
-            <div class="card border-0 shadow-sm h-100">
-              <div class="card-body p-4">
-                <h5 class="fw-bold text-primary mb-3">{{ f.titre }}</h5>
-                <p class="mb-0 text-muted">{{ f.texte }}</p>
-              </div>
-            </div>
-          </div>
-        {% else %}
-          <div class="col-12">
-            <p class="text-muted">Aucune fonctionnalité à afficher pour le moment.</p>
-          </div>
-        {% endfor %}
-      </div>
-    </section>
-
-       <!-- ===== ÉQUIPE : 3 membres par ligne, donc 2 lignes ===== -->
-    <section class="mb-5">
-      <h3 class="fw-bold border-start border-primary border-4 ps-3 mb-4">L'équipe</h3>
-
-      <div class="row g-4">
-        {% for membre in equipe %}
-
-          {# Couleur du badge selon le rôle #}
-          {% if membre.role == 'Scrum Master' %}
-            {% set couleur = 'bg-warning text-dark' %}
-          {% elseif membre.role == 'Product Owner' %}
-            {% set couleur = 'bg-success text-white' %}
-          {% else %}
-            {% set couleur = 'bg-primary text-white' %}
-          {% endif %}
-
-          <div class="col-4">
-            <div class="card border-0 shadow-sm h-100 text-center">
-              <div class="card-body p-3">
-                <h5 class="card-title fw-bold mb-2">{{ membre.nom }}</h5>
-                <span class="badge d-inline-block {{ couleur }} mb-3">{{ membre.role }}</span>
-                <div>
-                  {% for qualite in membre.qualites %}
-                    <span class="badge d-inline-block rounded-pill bg-light text-dark border m-1">{{ qualite }}</span>
-                  {% endfor %}
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-primary bg-gradient text-white rounded-top-4 p-3 p-md-4">
+                    <h2 class="h3 mb-0 fw-bold">Créer une nouvelle annonce</h2>
                 </div>
-              </div>
+
+                <div class="card-body p-3 p-md-5">
+
+                    <!-- Messages d'erreur (une ligne par erreur) -->
+                    {% if erreurs|length > 0 %}
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            {% for erreur in erreurs %}
+                            <li>{{ erreur }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <!-- Message de succès -->
+                    {% if succes %}
+                    <div class="alert alert-success" role="alert">
+                        Votre annonce a bien été publiée.
+                    </div>
+                    {% endif %}
+
+                    <form action="index.php?controller=annonce&methode=creer" method="POST">
+
+                        <div class="mb-3">
+                            <label for="titre" class="form-label fw-bold">Titre de l'annonce <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="titre" name="titre" required maxlength="255"
+                                   value="{{ valeurs.titre }}" placeholder="Ex: Développeur Web en Alternance">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label fw-bold">Description <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="description" name="description" rows="6" required maxlength="8000"
+                                      placeholder="Décrivez les missions, le profil recherché...">{{ valeurs.description }}</textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="salaire" class="form-label fw-bold">Salaire (mensuel en €) <span class="text-danger">*</span></label>
+                                <input type="number" step="0.01" min="0" inputmode="decimal" class="form-control" id="salaire" name="salaire" required
+                                       value="{{ valeurs.salaire }}" placeholder="Ex: 1200.50">
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="typeDeContrat" class="form-label fw-bold">Type de contrat <span class="text-danger">*</span></label>
+                                <select class="form-select" id="typeDeContrat" name="typeDeContrat" required>
+                                    <option value="" disabled {{ valeurs.typeDeContrat == '' ? 'selected' : '' }}>Choisissez un type de contrat</option>
+                                    {% for type in ['Stage', 'Alternance', 'CDI', 'CDD'] %}
+                                    <option value="{{ type }}" {{ valeurs.typeDeContrat == type ? 'selected' : '' }}>{{ type }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold mt-2 mb-3">Adresse du poste</h5>
+                        <div class="row">
+                            <div class="col-4 col-md-3 mb-3">
+                                <label for="numero" class="form-label fw-bold">N° <span class="text-danger">*</span></label>
+                                <input type="number" min="0" inputmode="numeric" class="form-control" id="numero" name="numero" required value="{{ valeurs.numero }}">
+                            </div>
+                            <div class="col-8 col-md-9 mb-3">
+                                <label for="rue" class="form-label fw-bold">Rue <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="rue" name="rue" required maxlength="255" value="{{ valeurs.rue }}">
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="ville" class="form-label fw-bold">Ville <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="ville" name="ville" required maxlength="255" value="{{ valeurs.ville }}">
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="departement" class="form-label fw-bold">Département <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="departement" name="departement" required maxlength="255" value="{{ valeurs.departement }}">
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="index.php" class="btn btn-danger px-4">Annuler</a>
+                            <button type="submit" class="btn btn-success px-4 fw-bold">Publier l'annonce</button>
+                        </div>
+
+                    </form>
+                </div>
             </div>
-          </div>
-        {% endfor %}
-      </div>
-    </section>
 
-    <!-- ===== LE PROJET ===== -->
-    <section>
-      <div class="card border-0 bg-body-tertiary rounded-4">
-        <div class="card-body p-4 p-md-5 text-center">
-          <h3 class="fw-bold mb-3">Le projet</h3>
-          <p class="mx-auto mb-2" style="max-width: 700px;">
-            Projet réalisé par le groupe <strong>D_03_Alternos</strong> (TD2 / TP4)
-            à l'IUT de Bayonne Pays Basque, dans le cadre de la ressource
-            R3.10 – Management des systèmes d'information (Agilité).
-          </p>
-          <span class="badge text-bg-primary rounded-pill px-3 py-2">
-            Enseignant tuteur : M. Carpentier Yann
-          </span>
         </div>
-      </div>
-    </section>
-
-  </div>
+    </div>
+</div>
 {% endblock %}
