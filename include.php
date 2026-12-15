@@ -46,4 +46,5 @@
     // Les contrôleurs (la classe mère AVANT ses enfants)
     require_once 'controllers/controller.class.php';
     require_once 'controllers/controller_factory.class.php';
+    require_once 'controllers/controller_accueil.class.php';
     require_once 'controllers/controller_messagerie.class.php';

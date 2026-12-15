@@ -1,9 +1,8 @@
-<!-- Description : Classe adresse, qui est un attribut de plusieurs autres objets -->
-<!-- Auteur de la dernière modification : Hild Maxime -->
-<!-- Date de la dernière modification : 10/12/2026 -->
-
-
 <?php
+
+// Description : Classe adresse, qui est un attribut de plusieurs autres objets
+// Auteur de la dernière modification : Hild Maxime
+// Date de la dernière modification : 10/12/2026
 
 class Adresse
 {

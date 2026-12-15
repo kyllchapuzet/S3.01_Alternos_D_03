@@ -32,6 +32,34 @@ class EtudiantDAO
         return $this->hydrate($row);
     }
 
+    public function emailExiste(string $email): bool
+    {
+        return $this->findByEmail($email) !== null;
+    }
+
+public function Insert(string $email, string $motDePasseClair): bool
+    {
+        if ($this->pdo === null) {
+            return false;
+        }
+
+        $salt = '$2y$07$usesomesillystringforsalt$';
+        $motDePasseCrypte = crypt($motDePasseClair, $salt);
+
+        $sql = "INSERT INTO Etudiant (email, password) VALUES (:email, :password)";
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([
+            ':email' => $email,
+            ':password' => $motDePasseCrypte,
+        ]);
+    }
+
+
+
+
+
+
     public function hydrate(array $row): ?Etudiant
     {
         $objetEtudiant = new Etudiant();
