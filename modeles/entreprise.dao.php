@@ -66,7 +66,7 @@ class EntrepriseDAO
         return $objetEntreprise;
     }
 
-    public function authentifier(string $email, string $motDePasse): bool
+    public function verifieCorrespondance(string $email, string $motDePasse): bool
     {
         $sql = "SELECT password FROM Entreprise WHERE email = :email";
         $pdoStatement = $this->pdo->prepare($sql);

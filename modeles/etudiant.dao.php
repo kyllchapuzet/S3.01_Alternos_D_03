@@ -69,7 +69,7 @@ public function Insert(string $email, string $motDePasseClair): bool
         return $objetEtudiant;
     }
 
-    public function authentifier(string $email, string $motDePasse): bool
+    public function verifieCorrespondance(string $email, string $motDePasse): bool
     {
         $sql = "SELECT password FROM Etudiant WHERE email = :email";
         $pdoStatement = $this->pdo->prepare($sql);
