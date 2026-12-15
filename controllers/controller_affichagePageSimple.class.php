@@ -1,14 +1,34 @@
 <?php
+/**
+ * @brief Contrôleur des pages d'information affichées sans traitement complexe.
+ *
+ * Gère notamment les pages « À propos » et « Aides financières » à l'aide
+ * des templates Twig correspondants.
+ */
 class ControllerAffichagePageSimple extends Controller
 {
+    /**
+     * @brief Initialise le contrôleur avec le chargeur et l'environnement Twig.
+     *
+     * @param \Twig\Loader\FilesystemLoader $loader Chargeur des templates Twig.
+     * @param \Twig\Environment $twig Environnement Twig utilisé pour le rendu.
+     */
     public function __construct(\Twig\Loader\FilesystemLoader $loader, \Twig\Environment $twig)
     {
         parent::__construct($loader, $twig);
     }
 
+    /**
+     * @brief Affiche la page « À propos ».
+     *
+     * Prépare les informations sur l'équipe et les fonctionnalités du site,
+     * puis les transmet au template aPropos.html.twig.
+     *
+     * @return void
+     */
     public function afficherAPropos(): void
     {
-                
+        // Informations sur l'équipe et leurs rôles
         $equipe = [
             ['nom' => 'Maxime Hild',      'role' => 'Scrum Master',        'qualites' => ['Perspicace', 'Résilient', 'Entreprenant']],
             ['nom' => 'Clément Baroan',   'role' => 'Product Owner',       'qualites' => ['Réaliste', 'Déterminé', 'Sérieux']],
@@ -18,7 +38,7 @@ class ControllerAffichagePageSimple extends Controller
             ['nom' => 'Cyprien Guillot',  'role' => 'Développeur',         'qualites' => ['Franc', 'Studieux', 'Créatif']],
         ];
 
-
+        // Informations sur les fonctionnalités du site
         $fonctionnalites = [
             [
                 'titre' => 'Mise en relation intelligente',
@@ -42,20 +62,24 @@ class ControllerAffichagePageSimple extends Controller
             ],
         ];
 
+        // Rendu du template avec les données préparées
         echo $this->getTwig()->render('aPropos.html.twig', [
             'equipe'          => $equipe,
             'fonctionnalites' => $fonctionnalites,
         ]);
     }
 
+    /**
+     * @brief Affiche la page consacrée aux aides financières.
+     *
+     * Charge puis affiche le template aidesFinancieres.html.twig.
+     *
+     * @return void
+     */
     public function afficherAidesFinancieres(): void
     {
+        // Chargement du template aidesFinancieres.html.twig
         $template = $this->getTwig()->load('aidesFinancieres.html.twig');
         echo $template->render();
     }
-
-
-  
-
-    
 }
