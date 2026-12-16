@@ -82,4 +82,21 @@ class EntrepriseDAO
 
         return hash_equals($entreprise['password'], $motDePasseCrypte);
     }
+
+    public function findInformationsEntreprise(string $email): ?array
+    {
+        $sql = "SELECT Entreprise.*, Adresse.latitude, Adresse.longitude
+                FROM Entreprise
+                INNER JOIN Annonce ON Entreprise.email = Annonce.emailEntreprise
+                INNER JOIN Adresse ON Annonce.idAdresse = Adresse.id
+                WHERE Entreprise.email = :email";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':email' => $email]);
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $tableauAssoc = $pdoStatement->fetch();
+        if ($tableauAssoc == false) {
+            return null;
+        }
+        return $tableauAssoc;
+    }
 }
