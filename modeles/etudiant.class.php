@@ -11,12 +11,14 @@
 class Etudiant
 {
     // Attributs
-    private ?string $idCompte; // identifiant du compte de l'étudiant
+    
+    private ?string $id; // identifiant de l'etudiant
     private ?string $nom; // nom de l'étudiant
     private ?string $prenom; // prénom de l'étudiant
     private ?string $adresse; // adresse de l'étudiant
     private ?string $numTel; // numéro de téléphone de l'étudiant
     private ?string $lienCV; // lien vers le CV de l'étudiant
+    private ?string $idCompte; // identifiant du compte utilisateur associé à l'étudiant
 
     /**
      * Constructeur
@@ -24,35 +26,39 @@ class Etudiant
      * Le constructeur initialise tous les attributs de l'étudiant au moment
      * de sa création.
      *
-     * @param string|null $pIdCompte Identifiant du compte de l'étudiant
+     * @param string|null $pId Identifiant de l'étudiant
      * @param string|null $pNom Nom de l'étudiant
      * @param string|null $pPrenom Prénom de l'étudiant
      * @param string|null $pAdresse Adresse de l'étudiant
      * @param string|null $pNumTel Numéro de téléphone de l'étudiant
      * @param string|null $pLienCV Lien vers le CV de l'étudiant
+     * @param string|null $pIdCompte Identifiant du compte utilisateur associé à l'étudiant
      */
-    public function __construct(?string $pIdCompte = null, ?string $pNom = null, ?string $pPrenom = null, ?string $pAdresse = null, ?string $pNumTel = null, ?string $pLienCV = null)
+    public function __construct(?string $pId = null, ?string $pNom = null, ?string $pPrenom = null, ?string $pAdresse = null, ?string $pNumTel = null, ?string $pLienCV = null, ?string $pIdCompte = null)
     {
+        $this->id = $pId;
         $this->idCompte = $pIdCompte;
         $this->nom = $pNom;
         $this->prenom = $pPrenom;
         $this->adresse = $pAdresse;
         $this->numTel = $pNumTel;
         $this->lienCV = $pLienCV;
+        $this->idCompte = $pIdCompte;
     }
 
     /**********************************************************************************************************
                                              Getters
     ***********************************************************************************************************/
+                                        
 
     /**
-     * Getter pour l'identifiant du compte
+     * Getter pour l'identifiant de l'étudiant
      *
-     * @return string|null Identifiant du compte de l'étudiant.
+     * @return string|null Identifiant de l'étudiant.
      */
-    public function getIdCompte(): ?string
+    public function getId(): ?string
     {
-        return $this->idCompte;
+        return $this->id;
     }
 
     /**
@@ -105,18 +111,28 @@ class Etudiant
         return $this->lienCV;
     }
 
+    /**
+     * Getter pour l'identifiant du compte utilisateur associé à l'étudiant
+     *
+     * @return string|null identifiant du compte utilisateur associé à l'étudiant
+     */
+    public function getIdCompte(): ?string
+    {
+        return $this->idCompte;
+    }
+
     /**********************************************************************************************************
                                              Setters
     ***********************************************************************************************************/
 
     /**
-     * Setter pour l'identifiant du compte
+     * Setter pour l'identifiant de l'étudiant
      *
-     * @param string|null $pIdCompte Identifiant du compte de l'étudiant.
+     * @param string|null $pId Identifiant de l'étudiant.
      */
-    public function setIdCompte(?string $pIdCompte): void
+    public function setId(?string $pId): void
     {
-        $this->idCompte = $pIdCompte;
+        $this->id = $pId;
     }
 
     /**
@@ -167,6 +183,16 @@ class Etudiant
     public function setLienCV(?string $pLienCV): void
     {
         $this->lienCV = $pLienCV;
+    }
+
+    /**
+     * Setter pour l'identifiant du compte utilisateur associé à l'étudiant
+     *
+     * @param string|null $pIdCompte Identifiant du compte utilisateur associé à l'étudiant.
+     */
+    public function setIdCompte(?string $pIdCompte): void
+    {
+        $this->idCompte = $pIdCompte;
     }
 }
 
