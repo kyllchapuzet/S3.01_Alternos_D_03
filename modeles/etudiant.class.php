@@ -1,51 +1,105 @@
 <?php
 
+/**
+ * Classe Etudiant
+ *
+ * Cette classe représente un étudiant inscrit sur l'application Alternos.
+ * Elle permet de gérer les informations principales de l'étudiant, telles que
+ * son identifiant de compte, son nom, son prénom, son adresse, son numéro
+ * de téléphone et le lien vers son CV.
+ */
 class Etudiant
 {
-    private ?string $idCompte;
-    private ?string $nom;
-    private ?string $prenom;
-    private ?string $adresse;
-    private ?string $numTel;
-    private ?string $lienCV;
+    // Attributs
+    private ?string $idCompte; // identifiant du compte de l'étudiant
+    private ?string $nom; // nom de l'étudiant
+    private ?string $prenom; // prénom de l'étudiant
+    private ?string $adresse; // adresse de l'étudiant
+    private ?string $numTel; // numéro de téléphone de l'étudiant
+    private ?string $lienCV; // lien vers le CV de l'étudiant
 
-
-    public function __construct(?string $email = null, ?string $prenom = null, ?string $nom = null)
+    /**
+     * Constructeur
+     *
+     * Le constructeur initialise tous les attributs de l'étudiant au moment
+     * de sa création.
+     *
+     * @param string|null $pIdCompte Identifiant du compte de l'étudiant
+     * @param string|null $pNom Nom de l'étudiant
+     * @param string|null $pPrenom Prénom de l'étudiant
+     * @param string|null $pAdresse Adresse de l'étudiant
+     * @param string|null $pNumTel Numéro de téléphone de l'étudiant
+     * @param string|null $pLienCV Lien vers le CV de l'étudiant
+     */
+    public function __construct(?string $pIdCompte = null, ?string $pNom = null, ?string $pPrenom = null, ?string $pAdresse = null, ?string $pNumTel = null, ?string $pLienCV = null)
     {
-        $this->email = $email;
-        $this->prenom = $prenom;
-        $this->nom = $nom;
+        $this->idCompte = $pIdCompte;
+        $this->nom = $pNom;
+        $this->prenom = $pPrenom;
+        $this->adresse = $pAdresse;
+        $this->numTel = $pNumTel;
+        $this->lienCV = $pLienCV;
     }
 
     /**********************************************************************************************************
                                              Getters
     ***********************************************************************************************************/
 
+    /**
+     * Getter pour l'identifiant du compte
+     *
+     * @return string|null Identifiant du compte de l'étudiant.
+     */
     public function getIdCompte(): ?string
     {
         return $this->idCompte;
     }
 
+    /**
+     * Getter pour le nom
+     *
+     * @return string|null Nom de l'étudiant.
+     */
     public function getNom(): ?string
     {
         return $this->nom;
     }
 
+    /**
+     * Getter pour le prénom
+     *
+     * @return string|null Prénom de l'étudiant.
+     */
     public function getPrenom(): ?string
     {
         return $this->prenom;
     }
 
+    /**
+     * Getter pour l'adresse
+     *
+     * @return string|null Adresse de l'étudiant.
+     */
     public function getAdresse(): ?string
     {
         return $this->adresse;
     }
 
+    /**
+     * Getter pour le numéro de téléphone
+     *
+     * @return string|null Numéro de téléphone de l'étudiant.
+     */
     public function getNumTel(): ?string
     {
         return $this->numTel;
     }
 
+    /**
+     * Getter pour le lien du CV
+     *
+     * @return string|null Lien vers le CV de l'étudiant.
+     */
     public function getLienCV(): ?string
     {
         return $this->lienCV;
@@ -55,37 +109,65 @@ class Etudiant
                                              Setters
     ***********************************************************************************************************/
 
-    public function setIdCompte(?string $idCompte): void
+    /**
+     * Setter pour l'identifiant du compte
+     *
+     * @param string|null $pIdCompte Identifiant du compte de l'étudiant.
+     */
+    public function setIdCompte(?string $pIdCompte): void
     {
-        $this->idCompte = $idCompte;
+        $this->idCompte = $pIdCompte;
     }
 
-    public function setNom(?string $nom): void
+    /**
+     * Setter pour le nom
+     *
+     * @param string|null $pNom Nom de l'étudiant.
+     */
+    public function setNom(?string $pNom): void
     {
-        $this->nom = $nom;
+        $this->nom = $pNom;
     }
 
-    public function setPrenom(?string $prenom): void
+    /**
+     * Setter pour le prénom
+     *
+     * @param string|null $pPrenom Prénom de l'étudiant.
+     */
+    public function setPrenom(?string $pPrenom): void
     {
-        $this->prenom = $prenom;
+        $this->prenom = $pPrenom;
     }
 
-    public function setAdresse(?string $adresse): void
+    /**
+     * Setter pour l'adresse
+     *
+     * @param string|null $pAdresse Adresse de l'étudiant.
+     */
+    public function setAdresse(?string $pAdresse): void
     {
-        $this->adresse = $adresse;
+        $this->adresse = $pAdresse;
     }
 
-    public function setNumTel(?string $numTel): void
+    /**
+     * Setter pour le numéro de téléphone
+     *
+     * @param string|null $pNumTel Numéro de téléphone de l'étudiant.
+     */
+    public function setNumTel(?string $pNumTel): void
     {
-        $this->numTel = $numTel;
+        $this->numTel = $pNumTel;
     }
 
-    public function setLienCV(?string $lienCV): void
+    /**
+     * Setter pour le lien du CV
+     *
+     * @param string|null $pLienCV Lien vers le CV de l'étudiant.
+     */
+    public function setLienCV(?string $pLienCV): void
     {
-        $this->lienCV = $lienCV;
+        $this->lienCV = $pLienCV;
     }
-
-    
-
-    
 }
+
+?>
