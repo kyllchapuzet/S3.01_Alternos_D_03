@@ -2,9 +2,13 @@
 
 class Etudiant
 {
-    private ?string $email;
-    private ?string $prenom;
+    private ?string $idCompte;
     private ?string $nom;
+    private ?string $prenom;
+    private ?string $adresse;
+    private ?string $numTel;
+    private ?string $lienCV;
+
 
     public function __construct(?string $email = null, ?string $prenom = null, ?string $nom = null)
     {
@@ -13,24 +17,13 @@ class Etudiant
         $this->nom = $nom;
     }
 
-    public function getEmail(): ?string
-    {
-        return $this->email;
-    }
+    /**********************************************************************************************************
+                                             Getters
+    ***********************************************************************************************************/
 
-    public function setEmail(?string $email): void
+    public function getIdCompte(): ?string
     {
-        $this->email = $email;
-    }
-
-    public function getPrenom(): ?string
-    {
-        return $this->prenom;
-    }
-
-    public function setPrenom(?string $prenom): void
-    {
-        $this->prenom = $prenom;
+        return $this->idCompte;
     }
 
     public function getNom(): ?string
@@ -38,8 +31,61 @@ class Etudiant
         return $this->nom;
     }
 
+    public function getPrenom(): ?string
+    {
+        return $this->prenom;
+    }
+
+    public function getAdresse(): ?string
+    {
+        return $this->adresse;
+    }
+
+    public function getNumTel(): ?string
+    {
+        return $this->numTel;
+    }
+
+    public function getLienCV(): ?string
+    {
+        return $this->lienCV;
+    }
+
+    /**********************************************************************************************************
+                                             Setters
+    ***********************************************************************************************************/
+
+    public function setIdCompte(?string $idCompte): void
+    {
+        $this->idCompte = $idCompte;
+    }
+
     public function setNom(?string $nom): void
     {
         $this->nom = $nom;
     }
+
+    public function setPrenom(?string $prenom): void
+    {
+        $this->prenom = $prenom;
+    }
+
+    public function setAdresse(?string $adresse): void
+    {
+        $this->adresse = $adresse;
+    }
+
+    public function setNumTel(?string $numTel): void
+    {
+        $this->numTel = $numTel;
+    }
+
+    public function setLienCV(?string $lienCV): void
+    {
+        $this->lienCV = $lienCV;
+    }
+
+    
+
+    
 }
