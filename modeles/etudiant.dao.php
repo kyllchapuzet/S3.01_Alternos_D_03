@@ -1,24 +1,51 @@
 <?php
 
+/**
+ * Classe EtudiantDAO
+ *
+ * Cette classe permet d'accéder aux étudiants enregistrés dans la base de données.
+ * Elle récupère, ajoute et transforme les données de la table Etudiant en objets.
+ */
 class EtudiantDAO
 {
     private ?PDO $pdo;
 
+    /**
+     * Constructeur
+     *
+     * @param PDO|null $pdo Connexion à la base de données.
+     */
     public function __construct(?PDO $pdo = null)
     {
         $this->pdo = $pdo;
     }
 
+    /**
+     * Getter pour la connexion PDO
+     *
+     * @return PDO|null Connexion à la base de données.
+     */
     public function getPdo(): ?PDO
     {
         return $this->pdo;
     }
 
+    /**
+     * Setter pour la connexion PDO
+     *
+     * @param PDO|null $pdo Connexion à la base de données.
+     */
     public function setPdo(?PDO $pdo): void
     {
         $this->pdo = $pdo;
     }
 
+    /**
+     * Recherche un étudiant à partir de son identifiant
+     *
+     * @param string $id Identifiant de l'étudiant.
+     * @return Etudiant|null L'étudiant trouvé ou null si il n'existe pas.
+     */
     public function findById(string $id): ?Etudiant
     {
         if ($this->pdo === null) {
@@ -41,6 +68,11 @@ class EtudiantDAO
         return $this->hydrate($row);
     }
 
+    /**
+     * Recherche tous les étudiants
+     *
+     * @return array Tableau contenant les étudiants.
+     */
     public function findAll(): array
     {
         if ($this->pdo === null) {
@@ -57,6 +89,12 @@ class EtudiantDAO
         return $this->hydrateAll($pdoStatement->fetchAll());
     }
 
+    /**
+     * Recherche tous les étudiants associés à un compte utilisateur
+     *
+     * @param string $idCompte Identifiant du compte utilisateur.
+     * @return array Tableau contenant les étudiants associés au compte.
+     */
     public function findAllByCompteUtilisateur(string $idCompte): array
     {
         if ($this->pdo === null) {
@@ -74,6 +112,12 @@ class EtudiantDAO
         return $this->hydrateAll($pdoStatement->fetchAll());
     }
 
+    /**
+     * Ajoute un étudiant dans la base de données
+     *
+     * @param Etudiant $etudiant Étudiant à enregistrer.
+     * @return void
+     */
     public function insert(Etudiant $etudiant): void
     {
         if ($this->pdo === null) {
@@ -97,6 +141,12 @@ class EtudiantDAO
         ]);
     }
 
+    /**
+     * Transforme une ligne de résultat en objet Etudiant
+     *
+     * @param array $tableauAssoc Ligne issue de la base de données.
+     * @return Etudiant Objet Etudiant hydraté.
+     */
     public function hydrate(array $tableauAssoc): Etudiant
     {
         return new Etudiant(
@@ -110,6 +160,12 @@ class EtudiantDAO
         );
     }
 
+    /**
+     * Transforme plusieurs lignes de résultat en objets Etudiant
+     *
+     * @param array $tableau Lignes issues de la base de données.
+     * @return array Tableau d'objets Etudiant.
+     */
     public function hydrateAll(array $tableau): array
     {
         $listeEtudiants = [];
