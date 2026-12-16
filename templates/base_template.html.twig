@@ -39,13 +39,16 @@
             <a class="nav-link active" aria-current="page" href="rechercherEntreprise.php">Rechercher une entreprise</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="aidesFinancieres.php">Consulter mes aides finacières</a>
+            <a class="nav-link active" aria-current="page" href="index.php?controller=AffichagePageSimple&methode=afficherAidesFinancieres">Consulter mes aides financières</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="index.php?controller=messagerie&methode=lister">Messagerie</a>
           </li>
+           <li class="nav-item">
+            <a class="nav-link" href="index.php?controller=annonce&methode=afficherFormulaire">Créer une annonce</a>
+          </li>
           <li class="nav-item">
-            <a class="nav-link" href="index.php?controller=apropos&methode=afficher">A propos</a>
+            <a class="nav-link" href="index.php?controller=AffichagePageSimple&methode=afficherAPropos">A propos</a>
           </li>
         </ul>
         
@@ -61,11 +64,11 @@
                 </button>
                 <div class="menu">
                   <a class="menu-item active" href="#">Mon compte</a>
-                  <a class="menu-item fg-danger" href="logout.php"><strong>Se déconnecter</strong></a>
+                  <a class="menu-item fg-danger" href="index.php?controller=Authentification&methode=deconnexion"><strong>Se déconnecter</strong></a>
                 </div>
               </div>
             {% else %}
-              <a class="nav-link" href="pageConnexion.php"><strong>Se connecter</strong></a>
+              <a class="nav-link" href="index.php?controller=Authentification&methode=afficher&retour=1"><strong>Se connecter</strong></a>
             {% endif %}
     </div>
   </div>
