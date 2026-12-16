@@ -1,24 +1,51 @@
 <?php
 
+/**
+ * Classe EntrepriseDAO
+ *
+ * Cette classe permet d'accéder aux entreprises enregistrées dans la base de données.
+ * Elle récupère, ajoute et transforme les données de la table Entreprise en objets.
+ */
 class EntrepriseDAO
 {
     private ?PDO $pdo;
 
+    /**
+     * Constructeur
+     *
+     * @param PDO|null $pdo Connexion à la base de données.
+     */
     public function __construct(?PDO $pdo = null)
     {
         $this->pdo = $pdo;
     }
 
+    /**
+     * Getter pour la connexion PDO
+     *
+     * @return PDO|null Connexion à la base de données.
+     */
     public function getPdo(): ?PDO
     {
         return $this->pdo;
     }
 
+    /**
+     * Setter pour la connexion PDO
+     *
+     * @param PDO|null $pdo Connexion à la base de données.
+     */
     public function setPdo(?PDO $pdo): void
     {
         $this->pdo = $pdo;
     }
 
+    /**
+     * Recherche une entreprise à partir de son identifiant
+     *
+     * @param string $id Identifiant de l'entreprise.
+     * @return Entreprise|null L'entreprise trouvée ou null si elle n'existe pas.
+     */
     public function findById(string $id): ?Entreprise
     {
         if ($this->pdo === null) {
@@ -41,6 +68,11 @@ class EntrepriseDAO
         return $this->hydrate($row);
     }
 
+    /**
+     * Recherche toutes les entreprises
+     *
+     * @return array Tableau contenant les entreprises.
+     */
     public function findAll(): array
     {
         if ($this->pdo === null) {
@@ -57,6 +89,12 @@ class EntrepriseDAO
         return $this->hydrateAll($pdoStatement->fetchAll());
     }
 
+    /**
+     * Recherche toutes les entreprises associées à un compte utilisateur
+     *
+     * @param string $idCompte Identifiant du compte utilisateur.
+     * @return array Tableau contenant les entreprises associées au compte.
+     */
     public function findAllByCompteUtilisateur(string $idCompte): array
     {
         if ($this->pdo === null) {
@@ -74,6 +112,12 @@ class EntrepriseDAO
         return $this->hydrateAll($pdoStatement->fetchAll());
     }
 
+    /**
+     * Ajoute une entreprise dans la base de données
+     *
+     * @param Entreprise $entreprise Entreprise à enregistrer.
+     * @return void
+     */
     public function insert(Entreprise $entreprise): void
     {
         if ($this->pdo === null) {
@@ -97,6 +141,12 @@ class EntrepriseDAO
         ]);
     }
 
+    /**
+     * Transforme une ligne de résultat en objet Entreprise
+     *
+     * @param array $tableauAssoc Ligne issue de la base de données.
+     * @return Entreprise Objet Entreprise hydraté.
+     */
     public function hydrate(array $tableauAssoc): Entreprise
     {
         $objetEntreprise = new Entreprise();
@@ -115,6 +165,12 @@ class EntrepriseDAO
         return $objetEntreprise;
     }
 
+    /**
+     * Transforme plusieurs lignes de résultat en objets Entreprise
+     *
+     * @param array $tableau Lignes issues de la base de données.
+     * @return array Tableau d'objets Entreprise.
+     */
     public function hydrateAll(array $tableau): array
     {
         $listeEntreprises = [];
