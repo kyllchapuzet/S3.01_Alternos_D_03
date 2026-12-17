@@ -51,6 +51,15 @@ class CompteUtilisateur
         $this->password = $password;
         $this->typeCompte = $typeCompte;
     }
+/**
+     * Getter pour l'identifiant
+     *
+     * @return int|null Identifiant du compte utilisateur.
+     */
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
 
     /**
      * Getter pour l'adresse e-mail

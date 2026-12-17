@@ -32,5 +32,5 @@ try {
     $controller = ControllerFactory::getController($controllerName, $loader, $twig);
     $controller->call($methode);
  } catch (Exception $e) {
-    die('Une erreur est survenue.');
+    die('Une erreur est survenue. ' . $e->getMessage());
 }
