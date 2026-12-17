@@ -48,10 +48,10 @@ class AnnonceDAO
      */
     public function findById(string $identifiant): ?Annonce
     {
-        $sql = "SELECT identifiant, titre, description, salaire, typeDeContrat,
+        $sql = "SELECT id AS identifiant, titre, posteRecherche, description, salaire, typeDeContrat,
                        estDisponible, emailEntreprise, idAdresse
                 FROM Annonce
-                WHERE identifiant = :identifiant";
+                WHERE id = :identifiant";
 
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([':identifiant' => $identifiant]);
@@ -72,7 +72,7 @@ class AnnonceDAO
      */
     public function findAll(): array
     {
-        $sql = "SELECT identifiant, titre, description, salaire, typeDeContrat,
+        $sql = "SELECT id AS identifiant, titre, posteRecherche, description, salaire, typeDeContrat,
                        estDisponible, emailEntreprise, idAdresse
                 FROM Annonce";
 
@@ -91,7 +91,7 @@ class AnnonceDAO
      */
     public function findAllByEntreprise(string $emailEntreprise): array
     {
-        $sql = "SELECT identifiant, titre, description, salaire, typeDeContrat,
+        $sql = "SELECT id AS identifiant, titre, posteRecherche, description, salaire, typeDeContrat,
                        estDisponible, emailEntreprise, idAdresse
                 FROM Annonce
                 WHERE emailEntreprise = :emailEntreprise";

@@ -12,6 +12,7 @@ class ControllerAnnonce extends Controller
     {
         return [
             'titre' => '',
+            'posteRecherche' => '',
             'description' => '',
             'salaire' => '',
             'typeDeContrat' => '',
@@ -26,13 +27,15 @@ class ControllerAnnonce extends Controller
     private function emailEntrepriseConnectee(): string
     {
         if (!isset($_SESSION['login'])) {
-            header('Location: pageConnexion.php');
+            header('Location: index.php?controller=Authentification&methode=afficher&retour=1');
             exit;
         }
         $email = $_SESSION['login'];
 
-        $managerEntreprise = new EntrepriseDAO($this->getPdo());
-        if ($managerEntreprise->findByEmail($email) == null) {
+        // Le compte doit exister et être de type "entreprise"
+        $managerCompte = new CompteUtilisateurDAO($this->getPdo());
+        $compte = $managerCompte->findByEmail($email);
+        if ($compte == null || $compte->getTypeCompte() != TypeCompte::ENTREPRISE) {
             header('Location: index.php');
             exit;
         }
@@ -42,6 +45,9 @@ class ControllerAnnonce extends Controller
     // Étape 1 : affiche le formulaire vide
     public function afficherFormulaire(): void
     {
+
+    // Seule une entreprise connectée peut voir le formulaire
+        $this->emailEntrepriseConnectee();
         $template = $this->getTwig()->load('creation_annonce.html.twig');
         echo $template->render([
             'erreurs' => [],
@@ -70,6 +76,9 @@ class ControllerAnnonce extends Controller
         // Validation côté serveur
         if ($valeurs['titre'] == '' || mb_strlen($valeurs['titre']) > 255) {
             $erreurs[] = "Le titre est obligatoire (255 caractères maximum).";
+        }
+        if ($valeurs['posteRecherche'] == '' || mb_strlen($valeurs['posteRecherche']) > 255) {
+            $erreurs[] = "Le poste recherché est obligatoire (255 caractères maximum).";
         }
         if ($valeurs['description'] == '' || mb_strlen($valeurs['description']) > 8000) {
             $erreurs[] = "La description est obligatoire (8000 caractères maximum).";
@@ -101,8 +110,8 @@ class ControllerAnnonce extends Controller
             $idAdresse = $managerAdresse->insert($adresse);
 
             $managerAnnonce = new AnnonceDAO($this->getPdo());
-            $annonce = new Annonce('', $valeurs['titre'], $valeurs['description'], (int) $valeurs['salaire'], $valeurs['typeDeContrat'], true, $emailEntreprise, (string) $idAdresse);
-            $managerAnnonce->creer($annonce);
+            $annonce = new Annonce('', $valeurs['titre'], $valeurs['description'], (int) $valeurs['salaire'], $valeurs['typeDeContrat'], true, $emailEntreprise, (string) $idAdresse, $valeurs['posteRecherche']);
+            $managerAnnonce->insert($annonce);
 
             $succes = true;
             $valeurs = $this->champsVides();

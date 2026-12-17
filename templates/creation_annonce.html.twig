@@ -39,7 +39,14 @@
                             <input type="text" class="form-control" id="titre" name="titre" required
                                    value="{{ valeurs.titre }}" placeholder="Ex: Développeur Web en Alternance">
                         </div>
+                        <div class="mb-4">
+                            <label for="posteRecherche" class="form-label fw-bold">Poste recherché <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="posteRecherche" name="posteRecherche" required maxlength="255"
+                                   value="{{ valeurs.posteRecherche }}" placeholder="Ex: Développeur web">
+                        </div>
 
+                        <div class="mb-4">
+                            <label for="description" ...>
                         <div class="mb-4">
                             <label for="description" class="form-label fw-bold">Description <span class="text-danger">*</span></label>
                             <textarea class="form-control" id="description" name="description" rows="6" required
