@@ -49,5 +49,4 @@
     require_once __DIR__ . '/controllers/controller_messagerie.class.php';
     require_once __DIR__ . '/controllers/controllerAuthentification.php';
     require_once __DIR__ . '/controllers/controller_affichagePageSimple.class.php';
-    require_once __DIR__ . '/controllers/controller_accueil.class.php';
     require_once __DIR__ . '/controllers/controller_annonce.class.php';

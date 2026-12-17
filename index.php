@@ -15,7 +15,7 @@ if (isset($_GET['methode'])) {
 
 
 if ($controllerName == '' && $methode == '') {
-    header('Location: index.php?controller=accueil&methode=afficher');
+    header('Location: index.php?controller=AffichagePageSimple&methode=afficherAccueil');
     exit;
 }
 

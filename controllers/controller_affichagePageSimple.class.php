@@ -18,6 +18,14 @@ class ControllerAffichagePageSimple extends Controller
         parent::__construct($loader, $twig);
     }
 
+
+
+    public function afficherAccueil(): void
+    {
+        echo $this->getTwig()->render('index.html.twig');
+    }
+
+
     /**
      * @brief Affiche la page « À propos ».
      *
