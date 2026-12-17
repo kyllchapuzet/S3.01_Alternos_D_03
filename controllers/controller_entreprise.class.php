@@ -2,6 +2,11 @@
 
 class ControllerEntreprise extends Controller
 {
+    public function __construct(\Twig\Loader\FilesystemLoader $loader, \Twig\Environment $twig)
+    {
+        parent::__construct($loader, $twig);
+    }
+
     public function afficherProfil(): void
     {
         if (!isset($_SESSION['login']) || !is_string($_SESSION['login'])) {
