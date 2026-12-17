@@ -1,0 +1,529 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Alternos: Référence de la classe Etudiant</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logoAlternos.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">Alternos<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Application de mise en relation entre entreprises et étudiants dans le but de trouver un stage ou bien une alternance.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_etudiant.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la classe Etudiant</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:a2e2e578dbc96ed9e407e414ae222bb94" id="r_a2e2e578dbc96ed9e407e414ae222bb94"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2e2e578dbc96ed9e407e414ae222bb94">__construct</a> (?string $pId=null, ?string $pNom=null, ?string $pPrenom=null, ?string $pAdresse=null, ?string $pNumTel=null, ?string $pLienCV=null, ?string $pIdCompte=null)</td></tr>
+<tr class="memitem:a12251d0c022e9e21c137a105ff683f13" id="r_a12251d0c022e9e21c137a105ff683f13"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a12251d0c022e9e21c137a105ff683f13">getId</a> ()</td></tr>
+<tr class="memitem:a184f2299ee4553fa0782ea87c9aed362" id="r_a184f2299ee4553fa0782ea87c9aed362"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a184f2299ee4553fa0782ea87c9aed362">getNom</a> ()</td></tr>
+<tr class="memitem:a2a243ff78ccebcd417fd644325f44701" id="r_a2a243ff78ccebcd417fd644325f44701"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2a243ff78ccebcd417fd644325f44701">getPrenom</a> ()</td></tr>
+<tr class="memitem:a1c3323aa9b0c805f3ed4aec98142d326" id="r_a1c3323aa9b0c805f3ed4aec98142d326"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1c3323aa9b0c805f3ed4aec98142d326">getAdresse</a> ()</td></tr>
+<tr class="memitem:a38f3f174125720689880a0b60c30d023" id="r_a38f3f174125720689880a0b60c30d023"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a38f3f174125720689880a0b60c30d023">getNumTel</a> ()</td></tr>
+<tr class="memitem:a1e1dd03933073858593d963667b1c63d" id="r_a1e1dd03933073858593d963667b1c63d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1e1dd03933073858593d963667b1c63d">getLienCV</a> ()</td></tr>
+<tr class="memitem:a42946c622a2a9cca6d23ccf6e526ddd4" id="r_a42946c622a2a9cca6d23ccf6e526ddd4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a42946c622a2a9cca6d23ccf6e526ddd4">getIdCompte</a> ()</td></tr>
+<tr class="memitem:ac3be275d53b2420c4b7b9159b47498ef" id="r_ac3be275d53b2420c4b7b9159b47498ef"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac3be275d53b2420c4b7b9159b47498ef">setId</a> (?string $pId)</td></tr>
+<tr class="memitem:a5a8a8927bf832691f72b093f5c6e23f1" id="r_a5a8a8927bf832691f72b093f5c6e23f1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5a8a8927bf832691f72b093f5c6e23f1">setNom</a> (?string $pNom)</td></tr>
+<tr class="memitem:afc4af37eef638595c43c0200f4763a1a" id="r_afc4af37eef638595c43c0200f4763a1a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afc4af37eef638595c43c0200f4763a1a">setPrenom</a> (?string $pPrenom)</td></tr>
+<tr class="memitem:aa50b105bf2d4e3bf651f56c9a626f3c5" id="r_aa50b105bf2d4e3bf651f56c9a626f3c5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa50b105bf2d4e3bf651f56c9a626f3c5">setAdresse</a> (?string $pAdresse)</td></tr>
+<tr class="memitem:adfa5a5e0493411477fa0a3cbc448effb" id="r_adfa5a5e0493411477fa0a3cbc448effb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adfa5a5e0493411477fa0a3cbc448effb">setNumTel</a> (?string $pNumTel)</td></tr>
+<tr class="memitem:a7870459bc59d0836aa3c33761d845caf" id="r_a7870459bc59d0836aa3c33761d845caf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7870459bc59d0836aa3c33761d845caf">setLienCV</a> (?string $pLienCV)</td></tr>
+<tr class="memitem:a0ce861f18de817e1463589683f0a3d45" id="r_a0ce861f18de817e1463589683f0a3d45"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0ce861f18de817e1463589683f0a3d45">setIdCompte</a> (?string $pIdCompte)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Classe <a class="el" href="class_etudiant.html">Etudiant</a></p>
+<p>Cette classe représente un étudiant inscrit sur l'application Alternos. Elle permet de gérer les informations principales de l'étudiant, telles que son identifiant de compte, son nom, son prénom, son adresse, son numéro de téléphone et le lien vers son CV. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentation des constructeurs et destructeur</h2>
+<a id="a2e2e578dbc96ed9e407e414ae222bb94" name="a2e2e578dbc96ed9e407e414ae222bb94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e2e578dbc96ed9e407e414ae222bb94">&#9670;&#160;</a></span>__construct()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__construct </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pId</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pNom</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pPrenom</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pAdresse</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pNumTel</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pLienCV</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pIdCompte</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Constructeur</p>
+<p>Le constructeur initialise tous les attributs de l'étudiant au moment de sa création.</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pId</td><td>Identifiant de l'étudiant </td></tr>
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pNom</td><td>Nom de l'étudiant </td></tr>
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pPrenom</td><td>Prénom de l'étudiant </td></tr>
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pAdresse</td><td><a class="el" href="class_adresse.html">Adresse</a> de l'étudiant </td></tr>
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pNumTel</td><td>Numéro de téléphone de l'étudiant </td></tr>
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pLienCV</td><td>Lien vers le CV de l'étudiant </td></tr>
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pIdCompte</td><td>Identifiant du compte utilisateur associé à l'étudiant </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions membres</h2>
+<a id="a1c3323aa9b0c805f3ed4aec98142d326" name="a1c3323aa9b0c805f3ed4aec98142d326"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c3323aa9b0c805f3ed4aec98142d326">&#9670;&#160;</a></span>getAdresse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getAdresse </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour l'adresse</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string|null <a class="el" href="class_adresse.html">Adresse</a> de l'étudiant. </dd></dl>
+
+</div>
+</div>
+<a id="a12251d0c022e9e21c137a105ff683f13" name="a12251d0c022e9e21c137a105ff683f13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12251d0c022e9e21c137a105ff683f13">&#9670;&#160;</a></span>getId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour l'identifiant de l'étudiant</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string|null Identifiant de l'étudiant. </dd></dl>
+
+</div>
+</div>
+<a id="a42946c622a2a9cca6d23ccf6e526ddd4" name="a42946c622a2a9cca6d23ccf6e526ddd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42946c622a2a9cca6d23ccf6e526ddd4">&#9670;&#160;</a></span>getIdCompte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getIdCompte </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour l'identifiant du compte utilisateur associé à l'étudiant</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string|null identifiant du compte utilisateur associé à l'étudiant </dd></dl>
+
+</div>
+</div>
+<a id="a1e1dd03933073858593d963667b1c63d" name="a1e1dd03933073858593d963667b1c63d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e1dd03933073858593d963667b1c63d">&#9670;&#160;</a></span>getLienCV()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getLienCV </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour le lien du CV</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string|null Lien vers le CV de l'étudiant. </dd></dl>
+
+</div>
+</div>
+<a id="a184f2299ee4553fa0782ea87c9aed362" name="a184f2299ee4553fa0782ea87c9aed362"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a184f2299ee4553fa0782ea87c9aed362">&#9670;&#160;</a></span>getNom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getNom </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour le nom</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string|null Nom de l'étudiant. </dd></dl>
+
+</div>
+</div>
+<a id="a38f3f174125720689880a0b60c30d023" name="a38f3f174125720689880a0b60c30d023"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38f3f174125720689880a0b60c30d023">&#9670;&#160;</a></span>getNumTel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getNumTel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour le numéro de téléphone</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string|null Numéro de téléphone de l'étudiant. </dd></dl>
+
+</div>
+</div>
+<a id="a2a243ff78ccebcd417fd644325f44701" name="a2a243ff78ccebcd417fd644325f44701"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a243ff78ccebcd417fd644325f44701">&#9670;&#160;</a></span>getPrenom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getPrenom </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour le prénom</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string|null Prénom de l'étudiant. </dd></dl>
+
+</div>
+</div>
+<a id="aa50b105bf2d4e3bf651f56c9a626f3c5" name="aa50b105bf2d4e3bf651f56c9a626f3c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa50b105bf2d4e3bf651f56c9a626f3c5">&#9670;&#160;</a></span>setAdresse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setAdresse </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pAdresse</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour l'adresse</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pAdresse</td><td><a class="el" href="class_adresse.html">Adresse</a> de l'étudiant. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac3be275d53b2420c4b7b9159b47498ef" name="ac3be275d53b2420c4b7b9159b47498ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3be275d53b2420c4b7b9159b47498ef">&#9670;&#160;</a></span>setId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setId </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour l'identifiant de l'étudiant</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pId</td><td>Identifiant de l'étudiant. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0ce861f18de817e1463589683f0a3d45" name="a0ce861f18de817e1463589683f0a3d45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ce861f18de817e1463589683f0a3d45">&#9670;&#160;</a></span>setIdCompte()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setIdCompte </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pIdCompte</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour l'identifiant du compte utilisateur associé à l'étudiant</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pIdCompte</td><td>Identifiant du compte utilisateur associé à l'étudiant. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7870459bc59d0836aa3c33761d845caf" name="a7870459bc59d0836aa3c33761d845caf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7870459bc59d0836aa3c33761d845caf">&#9670;&#160;</a></span>setLienCV()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setLienCV </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pLienCV</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour le lien du CV</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pLienCV</td><td>Lien vers le CV de l'étudiant. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5a8a8927bf832691f72b093f5c6e23f1" name="a5a8a8927bf832691f72b093f5c6e23f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a8a8927bf832691f72b093f5c6e23f1">&#9670;&#160;</a></span>setNom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setNom </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pNom</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour le nom</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pNom</td><td>Nom de l'étudiant. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adfa5a5e0493411477fa0a3cbc448effb" name="adfa5a5e0493411477fa0a3cbc448effb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfa5a5e0493411477fa0a3cbc448effb">&#9670;&#160;</a></span>setNumTel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setNumTel </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pNumTel</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour le numéro de téléphone</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pNumTel</td><td>Numéro de téléphone de l'étudiant. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afc4af37eef638595c43c0200f4763a1a" name="afc4af37eef638595c43c0200f4763a1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc4af37eef638595c43c0200f4763a1a">&#9670;&#160;</a></span>setPrenom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setPrenom </td>
+          <td>(</td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pPrenom</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour le prénom</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string&#160;|&#160;null</td><td class="paramname">$pPrenom</td><td>Prénom de l'étudiant. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir du fichier suivant :<ul>
+<li>modeles/<a class="el" href="etudiant_8class_8php.html">etudiant.class.php</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_etudiant.html">Etudiant</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
