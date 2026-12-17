@@ -1,0 +1,408 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Alternos: Référence de la classe Logement</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logoAlternos.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">Alternos<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Application de mise en relation entre entreprises et étudiants dans le but de trouver un stage ou bien une alternance.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_logement.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la classe Logement</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:a9c06b5afca8e56e5776b15e4435f34bb" id="r_a9c06b5afca8e56e5776b15e4435f34bb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9c06b5afca8e56e5776b15e4435f34bb">__construct</a> (int $pId=0, ?string $pAdresse=null, ?string $pLienPhotos=null, ?string $pNumTelProprio=null, ?string $pEmailProprio=null, float $pLoyer=0.0)</td></tr>
+<tr class="memitem:a12251d0c022e9e21c137a105ff683f13" id="r_a12251d0c022e9e21c137a105ff683f13"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a12251d0c022e9e21c137a105ff683f13">getId</a> ()</td></tr>
+<tr class="memitem:af8e956b8b0343ff7d1b955c26cb0c780" id="r_af8e956b8b0343ff7d1b955c26cb0c780"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af8e956b8b0343ff7d1b955c26cb0c780">setId</a> (int $id)</td></tr>
+<tr class="memitem:a1c3323aa9b0c805f3ed4aec98142d326" id="r_a1c3323aa9b0c805f3ed4aec98142d326"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1c3323aa9b0c805f3ed4aec98142d326">getAdresse</a> ()</td></tr>
+<tr class="memitem:abd2e323793f39b08b89eb2be5da79492" id="r_abd2e323793f39b08b89eb2be5da79492"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abd2e323793f39b08b89eb2be5da79492">setAdresse</a> (string $adresse)</td></tr>
+<tr class="memitem:acd1376872a93e21f10c6535477654bd2" id="r_acd1376872a93e21f10c6535477654bd2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acd1376872a93e21f10c6535477654bd2">getLienPhotos</a> ()</td></tr>
+<tr class="memitem:ab17dd06dfb8d5869b1990065160dddfc" id="r_ab17dd06dfb8d5869b1990065160dddfc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab17dd06dfb8d5869b1990065160dddfc">setLienPhotos</a> (string $lienPhotos)</td></tr>
+<tr class="memitem:ad6876c372a539e5bbcb8ce8e0c6e59fa" id="r_ad6876c372a539e5bbcb8ce8e0c6e59fa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad6876c372a539e5bbcb8ce8e0c6e59fa">getNumTelProprio</a> ()</td></tr>
+<tr class="memitem:a8920075718203e3a82cd3fa35640e583" id="r_a8920075718203e3a82cd3fa35640e583"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8920075718203e3a82cd3fa35640e583">setNumTelProprio</a> (string $numTelProprio)</td></tr>
+<tr class="memitem:a9e6d171a0f155ed18a771fa173e2b952" id="r_a9e6d171a0f155ed18a771fa173e2b952"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9e6d171a0f155ed18a771fa173e2b952">getEmailProprio</a> ()</td></tr>
+<tr class="memitem:a6e10e151afb5ebd57a93f46e6cff2cdb" id="r_a6e10e151afb5ebd57a93f46e6cff2cdb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6e10e151afb5ebd57a93f46e6cff2cdb">setEmailProprio</a> (string $emailProprio)</td></tr>
+<tr class="memitem:a4fb2626befc6ee9ad2e48a1474a3a274" id="r_a4fb2626befc6ee9ad2e48a1474a3a274"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4fb2626befc6ee9ad2e48a1474a3a274">getLoyer</a> ()</td></tr>
+<tr class="memitem:ab22c08e6e69a7d4e73cf3ec97d184dbf" id="r_ab22c08e6e69a7d4e73cf3ec97d184dbf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab22c08e6e69a7d4e73cf3ec97d184dbf">setLoyer</a> (float $loyer)</td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentation des constructeurs et destructeur</h2>
+<a id="a9c06b5afca8e56e5776b15e4435f34bb" name="a9c06b5afca8e56e5776b15e4435f34bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c06b5afca8e56e5776b15e4435f34bb">&#9670;&#160;</a></span>__construct()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__construct </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>$pId</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pAdresse</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pLienPhotos</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pNumTelProprio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">?string</td>          <td class="paramname"><span class="paramname"><em>$pEmailProprio</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>$pLoyer</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.0</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions membres</h2>
+<a id="a1c3323aa9b0c805f3ed4aec98142d326" name="a1c3323aa9b0c805f3ed4aec98142d326"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c3323aa9b0c805f3ed4aec98142d326">&#9670;&#160;</a></span>getAdresse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getAdresse </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e6d171a0f155ed18a771fa173e2b952" name="a9e6d171a0f155ed18a771fa173e2b952"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e6d171a0f155ed18a771fa173e2b952">&#9670;&#160;</a></span>getEmailProprio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getEmailProprio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a12251d0c022e9e21c137a105ff683f13" name="a12251d0c022e9e21c137a105ff683f13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12251d0c022e9e21c137a105ff683f13">&#9670;&#160;</a></span>getId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getId </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acd1376872a93e21f10c6535477654bd2" name="acd1376872a93e21f10c6535477654bd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd1376872a93e21f10c6535477654bd2">&#9670;&#160;</a></span>getLienPhotos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getLienPhotos </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4fb2626befc6ee9ad2e48a1474a3a274" name="a4fb2626befc6ee9ad2e48a1474a3a274"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fb2626befc6ee9ad2e48a1474a3a274">&#9670;&#160;</a></span>getLoyer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getLoyer </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad6876c372a539e5bbcb8ce8e0c6e59fa" name="ad6876c372a539e5bbcb8ce8e0c6e59fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6876c372a539e5bbcb8ce8e0c6e59fa">&#9670;&#160;</a></span>getNumTelProprio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getNumTelProprio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abd2e323793f39b08b89eb2be5da79492" name="abd2e323793f39b08b89eb2be5da79492"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd2e323793f39b08b89eb2be5da79492">&#9670;&#160;</a></span>setAdresse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setAdresse </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$adresse</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6e10e151afb5ebd57a93f46e6cff2cdb" name="a6e10e151afb5ebd57a93f46e6cff2cdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e10e151afb5ebd57a93f46e6cff2cdb">&#9670;&#160;</a></span>setEmailProprio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setEmailProprio </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$emailProprio</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af8e956b8b0343ff7d1b955c26cb0c780" name="af8e956b8b0343ff7d1b955c26cb0c780"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8e956b8b0343ff7d1b955c26cb0c780">&#9670;&#160;</a></span>setId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setId </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>$id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab17dd06dfb8d5869b1990065160dddfc" name="ab17dd06dfb8d5869b1990065160dddfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab17dd06dfb8d5869b1990065160dddfc">&#9670;&#160;</a></span>setLienPhotos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setLienPhotos </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$lienPhotos</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab22c08e6e69a7d4e73cf3ec97d184dbf" name="ab22c08e6e69a7d4e73cf3ec97d184dbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab22c08e6e69a7d4e73cf3ec97d184dbf">&#9670;&#160;</a></span>setLoyer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setLoyer </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>$loyer</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8920075718203e3a82cd3fa35640e583" name="a8920075718203e3a82cd3fa35640e583"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8920075718203e3a82cd3fa35640e583">&#9670;&#160;</a></span>setNumTelProprio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setNumTelProprio </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$numTelProprio</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir du fichier suivant :<ul>
+<li>modeles/<a class="el" href="logement_8class_8php.html">logement.class.php</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_logement.html">Logement</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

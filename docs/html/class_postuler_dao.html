@@ -1,0 +1,376 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Alternos: Référence de la classe PostulerDao</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logoAlternos.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">Alternos<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Application de mise en relation entre entreprises et étudiants dans le but de trouver un stage ou bien une alternance.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_postuler_dao.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la classe PostulerDao</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:a547eaaa1e35bdd4cab1800ac47b3a3b0" id="r_a547eaaa1e35bdd4cab1800ac47b3a3b0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a547eaaa1e35bdd4cab1800ac47b3a3b0">__construct</a> (?PDO $pdo=null)</td></tr>
+<tr class="memitem:a6e7560ad95a7986be67f7528c80e7f1a" id="r_a6e7560ad95a7986be67f7528c80e7f1a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6e7560ad95a7986be67f7528c80e7f1a">getPdo</a> ()</td></tr>
+<tr class="memitem:aba4c54698c520d0e4a7cabcd4905b7a2" id="r_aba4c54698c520d0e4a7cabcd4905b7a2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aba4c54698c520d0e4a7cabcd4905b7a2">setPdo</a> (?PDO $pdo)</td></tr>
+<tr class="memitem:a397c4d9106089d768ea355da76ed3638" id="r_a397c4d9106089d768ea355da76ed3638"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a397c4d9106089d768ea355da76ed3638">find</a> (string $emailEtudiant, int $identifiantAnnonce)</td></tr>
+<tr class="memitem:a73a1b0348919b6755e4f69dcc70eba64" id="r_a73a1b0348919b6755e4f69dcc70eba64"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a73a1b0348919b6755e4f69dcc70eba64">findAll</a> ()</td></tr>
+<tr class="memitem:a3e4684f3c099e8af2b6581742c8de51f" id="r_a3e4684f3c099e8af2b6581742c8de51f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3e4684f3c099e8af2b6581742c8de51f">findByEtudiant</a> (string $emailEtudiant)</td></tr>
+<tr class="memitem:aa85f61aecae3c72265c6769afff23ebb" id="r_aa85f61aecae3c72265c6769afff23ebb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa85f61aecae3c72265c6769afff23ebb">findByAnnonce</a> (int $identifiantAnnonce)</td></tr>
+<tr class="memitem:a3b4bed00dfbadc5baec818e940fb0898" id="r_a3b4bed00dfbadc5baec818e940fb0898"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3b4bed00dfbadc5baec818e940fb0898">hydrate</a> (array $tableauAssoc)</td></tr>
+<tr class="memitem:ad4b1703dbe7644038c2f371ee8a14d48" id="r_ad4b1703dbe7644038c2f371ee8a14d48"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad4b1703dbe7644038c2f371ee8a14d48">hydrateMany</a> (array $tableau)</td></tr>
+<tr class="memitem:a50e06752f82cd7f8fbc616d2d5ab4003" id="r_a50e06752f82cd7f8fbc616d2d5ab4003"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a50e06752f82cd7f8fbc616d2d5ab4003">insert</a> (<a class="el" href="class_postuler.html">Postuler</a> $postuler)</td></tr>
+<tr class="memitem:a72a6297563bb7db43862e77e7606bdbc" id="r_a72a6297563bb7db43862e77e7606bdbc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a72a6297563bb7db43862e77e7606bdbc">delete</a> (string $emailEtudiant, int $identifiantAnnonce)</td></tr>
+<tr class="memitem:a21ffd9b8c4ce5ef6e947732205261ca2" id="r_a21ffd9b8c4ce5ef6e947732205261ca2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a21ffd9b8c4ce5ef6e947732205261ca2">update</a> (<a class="el" href="class_postuler.html">Postuler</a> $postuler)</td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentation des constructeurs et destructeur</h2>
+<a id="a547eaaa1e35bdd4cab1800ac47b3a3b0" name="a547eaaa1e35bdd4cab1800ac47b3a3b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a547eaaa1e35bdd4cab1800ac47b3a3b0">&#9670;&#160;</a></span>__construct()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__construct </td>
+          <td>(</td>
+          <td class="paramtype">?PDO</td>          <td class="paramname"><span class="paramname"><em>$pdo</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions membres</h2>
+<a id="a72a6297563bb7db43862e77e7606bdbc" name="a72a6297563bb7db43862e77e7606bdbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72a6297563bb7db43862e77e7606bdbc">&#9670;&#160;</a></span>delete()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">delete </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$emailEtudiant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>$identifiantAnnonce</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a397c4d9106089d768ea355da76ed3638" name="a397c4d9106089d768ea355da76ed3638"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a397c4d9106089d768ea355da76ed3638">&#9670;&#160;</a></span>find()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">find </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$emailEtudiant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>$identifiantAnnonce</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a73a1b0348919b6755e4f69dcc70eba64" name="a73a1b0348919b6755e4f69dcc70eba64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a1b0348919b6755e4f69dcc70eba64">&#9670;&#160;</a></span>findAll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">findAll </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa85f61aecae3c72265c6769afff23ebb" name="aa85f61aecae3c72265c6769afff23ebb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa85f61aecae3c72265c6769afff23ebb">&#9670;&#160;</a></span>findByAnnonce()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">findByAnnonce </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>$identifiantAnnonce</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3e4684f3c099e8af2b6581742c8de51f" name="a3e4684f3c099e8af2b6581742c8de51f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e4684f3c099e8af2b6581742c8de51f">&#9670;&#160;</a></span>findByEtudiant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">findByEtudiant </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$emailEtudiant</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6e7560ad95a7986be67f7528c80e7f1a" name="a6e7560ad95a7986be67f7528c80e7f1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e7560ad95a7986be67f7528c80e7f1a">&#9670;&#160;</a></span>getPdo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getPdo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Get the value of pdo </p>
+
+</div>
+</div>
+<a id="a3b4bed00dfbadc5baec818e940fb0898" name="a3b4bed00dfbadc5baec818e940fb0898"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b4bed00dfbadc5baec818e940fb0898">&#9670;&#160;</a></span>hydrate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">hydrate </td>
+          <td>(</td>
+          <td class="paramtype">array</td>          <td class="paramname"><span class="paramname"><em>$tableauAssoc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad4b1703dbe7644038c2f371ee8a14d48" name="ad4b1703dbe7644038c2f371ee8a14d48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4b1703dbe7644038c2f371ee8a14d48">&#9670;&#160;</a></span>hydrateMany()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">hydrateMany </td>
+          <td>(</td>
+          <td class="paramtype">array</td>          <td class="paramname"><span class="paramname"><em>$tableau</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a50e06752f82cd7f8fbc616d2d5ab4003" name="a50e06752f82cd7f8fbc616d2d5ab4003"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50e06752f82cd7f8fbc616d2d5ab4003">&#9670;&#160;</a></span>insert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">insert </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_postuler.html">Postuler</a></td>          <td class="paramname"><span class="paramname"><em>$postuler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aba4c54698c520d0e4a7cabcd4905b7a2" name="aba4c54698c520d0e4a7cabcd4905b7a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba4c54698c520d0e4a7cabcd4905b7a2">&#9670;&#160;</a></span>setPdo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setPdo </td>
+          <td>(</td>
+          <td class="paramtype">?PDO</td>          <td class="paramname"><span class="paramname"><em>$pdo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set the value of pdo </p>
+
+</div>
+</div>
+<a id="a21ffd9b8c4ce5ef6e947732205261ca2" name="a21ffd9b8c4ce5ef6e947732205261ca2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21ffd9b8c4ce5ef6e947732205261ca2">&#9670;&#160;</a></span>update()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">update </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="class_postuler.html">Postuler</a></td>          <td class="paramname"><span class="paramname"><em>$postuler</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir du fichier suivant :<ul>
+<li>modeles/<a class="el" href="postuler_8dao_8php.html">postuler.dao.php</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_postuler_dao.html">PostulerDao</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

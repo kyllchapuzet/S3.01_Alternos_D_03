@@ -1,0 +1,580 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Alternos: Référence de la classe Annonce</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectlogo"><img alt="Logo" src="logoAlternos.png"/></td>
+  <td id="projectalign">
+   <div id="projectname">Alternos<span id="projectnumber">&#160;1</span>
+   </div>
+   <div id="projectbrief">Application de mise en relation entre entreprises et étudiants dans le but de trouver un stage ou bien une alternance.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('class_annonce.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la classe Annonce</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:aa267b03e4449a9688040f0cc7b00c317" id="r_aa267b03e4449a9688040f0cc7b00c317"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa267b03e4449a9688040f0cc7b00c317">__construct</a> (string $pIdentifiant, string $pTitre, string $pDescription, int $pSalaire, string $pTypeDeContrat, bool $pEstDisponible, string $pEmailEntreprise, string $pIdAdresse)</td></tr>
+<tr class="memitem:abb457ad90a84e7ecc72f9c653bfff7fb" id="r_abb457ad90a84e7ecc72f9c653bfff7fb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abb457ad90a84e7ecc72f9c653bfff7fb">getIdentifiant</a> ()</td></tr>
+<tr class="memitem:a11c380e71778af9871c5bd84b2f50eae" id="r_a11c380e71778af9871c5bd84b2f50eae"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a11c380e71778af9871c5bd84b2f50eae">getTitre</a> ()</td></tr>
+<tr class="memitem:a2e7bb35c71bf1824456ceb944cb7a845" id="r_a2e7bb35c71bf1824456ceb944cb7a845"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2e7bb35c71bf1824456ceb944cb7a845">getDescription</a> ()</td></tr>
+<tr class="memitem:a0d484c203015e756731984e793b81c87" id="r_a0d484c203015e756731984e793b81c87"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0d484c203015e756731984e793b81c87">getSalaire</a> ()</td></tr>
+<tr class="memitem:aba874b63a997485e571295e294740c9a" id="r_aba874b63a997485e571295e294740c9a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aba874b63a997485e571295e294740c9a">getTypeDeContrat</a> ()</td></tr>
+<tr class="memitem:ab9ddc0d4bf6e0601072e45c9d7a0630f" id="r_ab9ddc0d4bf6e0601072e45c9d7a0630f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab9ddc0d4bf6e0601072e45c9d7a0630f">getEstDisponible</a> ()</td></tr>
+<tr class="memitem:a71eeee4cc4a2f507537e7206f95fc744" id="r_a71eeee4cc4a2f507537e7206f95fc744"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a71eeee4cc4a2f507537e7206f95fc744">getEmailEntreprise</a> ()</td></tr>
+<tr class="memitem:afe05af5a95d7f179894e0aca77d4b458" id="r_afe05af5a95d7f179894e0aca77d4b458"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afe05af5a95d7f179894e0aca77d4b458">getIdAdresse</a> ()</td></tr>
+<tr class="memitem:ae55a7d05b43f136350a37ec0d1ae5bf5" id="r_ae55a7d05b43f136350a37ec0d1ae5bf5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae55a7d05b43f136350a37ec0d1ae5bf5">setIdentifiant</a> (string $pIdentifiant)</td></tr>
+<tr class="memitem:a606348a16d11611184ba92d628f6824d" id="r_a606348a16d11611184ba92d628f6824d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a606348a16d11611184ba92d628f6824d">setTitre</a> (string $pTitre)</td></tr>
+<tr class="memitem:a3b7f05c223fff4ec85bd187ab6392e54" id="r_a3b7f05c223fff4ec85bd187ab6392e54"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3b7f05c223fff4ec85bd187ab6392e54">setDescription</a> (string $pDescription)</td></tr>
+<tr class="memitem:a01b3f913b33629457ca605539533e5ef" id="r_a01b3f913b33629457ca605539533e5ef"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a01b3f913b33629457ca605539533e5ef">setSalaire</a> (int $pSalaire)</td></tr>
+<tr class="memitem:a9eeae61f0072b1ea93de0ad203b0ec5b" id="r_a9eeae61f0072b1ea93de0ad203b0ec5b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9eeae61f0072b1ea93de0ad203b0ec5b">setTypeDeContrat</a> (string $pTypeDeContrat)</td></tr>
+<tr class="memitem:a971375c22bfe9aa0b052622b367174a1" id="r_a971375c22bfe9aa0b052622b367174a1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a971375c22bfe9aa0b052622b367174a1">setEstDisponible</a> (bool $pEstDisponible)</td></tr>
+<tr class="memitem:a858acfc2d5cad3c3641ca1dfdd8fb6d0" id="r_a858acfc2d5cad3c3641ca1dfdd8fb6d0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a858acfc2d5cad3c3641ca1dfdd8fb6d0">setEmailEntreprise</a> (string $pEmailEntreprise)</td></tr>
+<tr class="memitem:a46aa69de81a16a91464f7568194ec171" id="r_a46aa69de81a16a91464f7568194ec171"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a46aa69de81a16a91464f7568194ec171">setIdAdresse</a> (string $pIdAdresse)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Classe <a class="el" href="class_annonce.html">Annonce</a></p>
+<p>Cette classe représente une annonce publiée sur l'application Alternos. Elle permet de gérer les informations principales d'une offre, telles que son titre, sa description, son salaire, son type de contrat, sa disponibilité, l'entreprise qui la publie et l'adresse associée. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentation des constructeurs et destructeur</h2>
+<a id="aa267b03e4449a9688040f0cc7b00c317" name="aa267b03e4449a9688040f0cc7b00c317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa267b03e4449a9688040f0cc7b00c317">&#9670;&#160;</a></span>__construct()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__construct </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pIdentifiant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pTitre</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pDescription</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>$pSalaire</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pTypeDeContrat</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>$pEstDisponible</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pEmailEntreprise</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pIdAdresse</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Constructeur</p>
+<p>Le constructeur initialise tous les attributs de l'annonce au moment de sa création. Il reçoit toutes les informations nécessaires à partir desquelles l'objet annonce est construit.</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$pIdentifiant</td><td>Identifiant de l'annonce </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$pTitre</td><td>Titre de l'annonce </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$pDescription</td><td>Description de l'annonce </td></tr>
+    <tr><td class="paramtype">int</td><td class="paramname">$pSalaire</td><td>Salaire proposé par l'annonce </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$pTypeDeContrat</td><td>Type de contrat de l'annonce </td></tr>
+    <tr><td class="paramtype">bool</td><td class="paramname">$pEstDisponible</td><td>Disponibilité de l'annonce </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$pEmailEntreprise</td><td><a class="el" href="class_adresse.html">Adresse</a> email de l'entreprise </td></tr>
+    <tr><td class="paramtype">string</td><td class="paramname">$pIdAdresse</td><td>Identifiant de l'adresse </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions membres</h2>
+<a id="a2e7bb35c71bf1824456ceb944cb7a845" name="a2e7bb35c71bf1824456ceb944cb7a845"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e7bb35c71bf1824456ceb944cb7a845">&#9670;&#160;</a></span>getDescription()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getDescription </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour la description</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string Description de l'annonce. </dd></dl>
+
+</div>
+</div>
+<a id="a71eeee4cc4a2f507537e7206f95fc744" name="a71eeee4cc4a2f507537e7206f95fc744"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71eeee4cc4a2f507537e7206f95fc744">&#9670;&#160;</a></span>getEmailEntreprise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getEmailEntreprise </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour l'email de l'entreprise</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string <a class="el" href="class_adresse.html">Adresse</a> email de l'entreprise. </dd></dl>
+
+</div>
+</div>
+<a id="ab9ddc0d4bf6e0601072e45c9d7a0630f" name="ab9ddc0d4bf6e0601072e45c9d7a0630f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9ddc0d4bf6e0601072e45c9d7a0630f">&#9670;&#160;</a></span>getEstDisponible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getEstDisponible </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour la disponibilité</p>
+<dl class="section return"><dt>Renvoie</dt><dd>bool Indique si l'annonce est disponible. </dd></dl>
+
+</div>
+</div>
+<a id="afe05af5a95d7f179894e0aca77d4b458" name="afe05af5a95d7f179894e0aca77d4b458"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe05af5a95d7f179894e0aca77d4b458">&#9670;&#160;</a></span>getIdAdresse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getIdAdresse </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour l'identifiant de l'adresse</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string Identifiant de l'adresse de l'annonce. </dd></dl>
+
+</div>
+</div>
+<a id="abb457ad90a84e7ecc72f9c653bfff7fb" name="abb457ad90a84e7ecc72f9c653bfff7fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb457ad90a84e7ecc72f9c653bfff7fb">&#9670;&#160;</a></span>getIdentifiant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getIdentifiant </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour l'identifiant</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string Identifiant de l'annonce. </dd></dl>
+
+</div>
+</div>
+<a id="a0d484c203015e756731984e793b81c87" name="a0d484c203015e756731984e793b81c87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d484c203015e756731984e793b81c87">&#9670;&#160;</a></span>getSalaire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getSalaire </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour le salaire</p>
+<dl class="section return"><dt>Renvoie</dt><dd>int Salaire proposé par l'annonce. </dd></dl>
+
+</div>
+</div>
+<a id="a11c380e71778af9871c5bd84b2f50eae" name="a11c380e71778af9871c5bd84b2f50eae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11c380e71778af9871c5bd84b2f50eae">&#9670;&#160;</a></span>getTitre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getTitre </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour le titre</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string Titre de l'annonce. </dd></dl>
+
+</div>
+</div>
+<a id="aba874b63a997485e571295e294740c9a" name="aba874b63a997485e571295e294740c9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba874b63a997485e571295e294740c9a">&#9670;&#160;</a></span>getTypeDeContrat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">getTypeDeContrat </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Getter pour le type de contrat</p>
+<dl class="section return"><dt>Renvoie</dt><dd>string Type de contrat de l'annonce. </dd></dl>
+
+</div>
+</div>
+<a id="a3b7f05c223fff4ec85bd187ab6392e54" name="a3b7f05c223fff4ec85bd187ab6392e54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b7f05c223fff4ec85bd187ab6392e54">&#9670;&#160;</a></span>setDescription()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setDescription </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pDescription</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour la description</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$pDescription</td><td>Description de l'annonce. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a858acfc2d5cad3c3641ca1dfdd8fb6d0" name="a858acfc2d5cad3c3641ca1dfdd8fb6d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a858acfc2d5cad3c3641ca1dfdd8fb6d0">&#9670;&#160;</a></span>setEmailEntreprise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setEmailEntreprise </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pEmailEntreprise</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour l'email de l'entreprise</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$pEmailEntreprise</td><td><a class="el" href="class_adresse.html">Adresse</a> email de l'entreprise. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a971375c22bfe9aa0b052622b367174a1" name="a971375c22bfe9aa0b052622b367174a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a971375c22bfe9aa0b052622b367174a1">&#9670;&#160;</a></span>setEstDisponible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setEstDisponible </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>$pEstDisponible</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour la disponibilité</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">bool</td><td class="paramname">$pEstDisponible</td><td>Indique si l'annonce est disponible. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a46aa69de81a16a91464f7568194ec171" name="a46aa69de81a16a91464f7568194ec171"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46aa69de81a16a91464f7568194ec171">&#9670;&#160;</a></span>setIdAdresse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setIdAdresse </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pIdAdresse</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour l'identifiant de l'adresse</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$pIdAdresse</td><td>Identifiant de l'adresse de l'annonce. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae55a7d05b43f136350a37ec0d1ae5bf5" name="ae55a7d05b43f136350a37ec0d1ae5bf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae55a7d05b43f136350a37ec0d1ae5bf5">&#9670;&#160;</a></span>setIdentifiant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setIdentifiant </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pIdentifiant</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour l'identifiant</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$pIdentifiant</td><td>Identifiant de l'annonce. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a01b3f913b33629457ca605539533e5ef" name="a01b3f913b33629457ca605539533e5ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01b3f913b33629457ca605539533e5ef">&#9670;&#160;</a></span>setSalaire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setSalaire </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>$pSalaire</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour le salaire</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">int</td><td class="paramname">$pSalaire</td><td>Salaire proposé par l'annonce. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a606348a16d11611184ba92d628f6824d" name="a606348a16d11611184ba92d628f6824d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a606348a16d11611184ba92d628f6824d">&#9670;&#160;</a></span>setTitre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setTitre </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pTitre</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour le titre</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$pTitre</td><td>Titre de l'annonce. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9eeae61f0072b1ea93de0ad203b0ec5b" name="a9eeae61f0072b1ea93de0ad203b0ec5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eeae61f0072b1ea93de0ad203b0ec5b">&#9670;&#160;</a></span>setTypeDeContrat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">setTypeDeContrat </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$pTypeDeContrat</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Setter pour le type de contrat</p>
+<dl class="params"><dt>Paramètres</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$pTypeDeContrat</td><td>Type de contrat de l'annonce. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir du fichier suivant :<ul>
+<li>modeles/<a class="el" href="_annonce_8class_8php.html">Annonce.class.php</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="class_annonce.html">Annonce</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
