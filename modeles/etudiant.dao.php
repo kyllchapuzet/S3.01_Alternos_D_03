@@ -1,88 +1,180 @@
 <?php
 
+/**
+ * Classe EtudiantDAO
+ *
+ * Cette classe permet d'accéder aux étudiants enregistrés dans la base de données.
+ * Elle récupère, ajoute et transforme les données de la table Etudiant en objets.
+ */
 class EtudiantDAO
 {
     private ?PDO $pdo;
 
+    /**
+     * Constructeur
+     *
+     * @param PDO|null $pdo Connexion à la base de données.
+     */
     public function __construct(?PDO $pdo = null)
     {
         $this->pdo = $pdo;
     }
 
+    /**
+     * Getter pour la connexion PDO
+     *
+     * @return PDO|null Connexion à la base de données.
+     */
     public function getPdo(): ?PDO
     {
         return $this->pdo;
     }
 
+    /**
+     * Setter pour la connexion PDO
+     *
+     * @param PDO|null $pdo Connexion à la base de données.
+     */
     public function setPdo(?PDO $pdo): void
     {
         $this->pdo = $pdo;
     }
 
-    public function findByEmail(string $email): ?Etudiant
+    /**
+     * Recherche un étudiant à partir de son identifiant
+     *
+     * @param string $id Identifiant de l'étudiant.
+     * @return Etudiant|null L'étudiant trouvé ou null si il n'existe pas.
+     */
+    public function findById(string $id): ?Etudiant
     {
-        $sql = "SELECT email, prenom, nom FROM Etudiant WHERE email = :email";
-        $pdoStatement = $this->pdo->prepare($sql);
-        $pdoStatement->execute([':email' => $email]);
-        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
-        $row = $pdoStatement->fetch();
-        if ($row == false) {
+        if ($this->pdo === null) {
             return null;
         }
+
+        $sql = "SELECT id, nom, prenom, adresse, numTel, lienCV, idCompte
+                FROM Etudiant
+                WHERE id = :id";
+
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':id' => $id]);
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $row = $pdoStatement->fetch();
+
+        if ($row === false) {
+            return null;
+        }
+
         return $this->hydrate($row);
     }
 
-    public function emailExiste(string $email): bool
-    {
-        return $this->findByEmail($email) !== null;
-    }
-
-public function Insert(string $email, string $motDePasseClair): bool
+    /**
+     * Recherche tous les étudiants
+     *
+     * @return array Tableau contenant les étudiants.
+     */
+    public function findAll(): array
     {
         if ($this->pdo === null) {
-            return false;
+            return [];
         }
 
-        $salt = '$2y$07$usesomesillystringforsalt$';
-        $motDePasseCrypte = crypt($motDePasseClair, $salt);
+        $sql = "SELECT id, nom, prenom, adresse, numTel, lienCV, idCompte
+                FROM Etudiant";
 
-        $sql = "INSERT INTO Etudiant (email, password) VALUES (:email, :password)";
-        $stmt = $this->pdo->prepare($sql);
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute();
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
 
-        return $stmt->execute([
-            ':email' => $email,
-            ':password' => $motDePasseCrypte,
+        return $this->hydrateAll($pdoStatement->fetchAll());
+    }
+
+    /**
+     * Recherche tous les étudiants associés à un compte utilisateur
+     *
+     * @param string $idCompte Identifiant du compte utilisateur.
+     * @return array Tableau contenant les étudiants associés au compte.
+     */
+    public function findAllByCompteUtilisateur(string $idCompte): array
+    {
+        if ($this->pdo === null) {
+            return [];
+        }
+
+        $sql = "SELECT id, nom, prenom, adresse, numTel, lienCV, idCompte
+                FROM Etudiant
+                WHERE idCompte = :idCompte";
+
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([':idCompte' => $idCompte]);
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+
+        return $this->hydrateAll($pdoStatement->fetchAll());
+    }
+
+    /**
+     * Ajoute un étudiant dans la base de données
+     *
+     * @param Etudiant $etudiant Étudiant à enregistrer.
+     * @return void
+     */
+    public function insert(Etudiant $etudiant): void
+    {
+        if ($this->pdo === null) {
+            return;
+        }
+
+        $sql = "INSERT INTO Etudiant
+                    (id, nom, prenom, adresse, numTel, lienCV, idCompte)
+                VALUES
+                    (:id, :nom, :prenom, :adresse, :numTel, :lienCV, :idCompte)";
+
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':id' => $etudiant->getId(),
+            ':nom' => $etudiant->getNom(),
+            ':prenom' => $etudiant->getPrenom(),
+            ':adresse' => $etudiant->getAdresse(),
+            ':numTel' => $etudiant->getNumTel(),
+            ':lienCV' => $etudiant->getLienCV(),
+            ':idCompte' => $etudiant->getIdCompte()
         ]);
     }
 
-
-
-
-
-
-    public function hydrate(array $row): ?Etudiant
+    /**
+     * Transforme une ligne de résultat en objet Etudiant
+     *
+     * @param array $tableauAssoc Ligne issue de la base de données.
+     * @return Etudiant Objet Etudiant hydraté.
+     */
+    public function hydrate(array $tableauAssoc): Etudiant
     {
-        $objetEtudiant = new Etudiant();
-        $objetEtudiant->setEmail($row['email']);
-        $objetEtudiant->setPrenom($row['prenom']);
-        $objetEtudiant->setNom($row['nom']);
-        return $objetEtudiant;
+        return new Etudiant(
+            $tableauAssoc['id'] ?? null,
+            $tableauAssoc['nom'] ?? null,
+            $tableauAssoc['prenom'] ?? null,
+            $tableauAssoc['adresse'] ?? null,
+            $tableauAssoc['numTel'] ?? null,
+            $tableauAssoc['lienCV'] ?? null,
+            $tableauAssoc['idCompte'] ?? null
+        );
     }
 
-    public function verifieCorrespondance(string $email, string $motDePasse): bool
+    /**
+     * Transforme plusieurs lignes de résultat en objets Etudiant
+     *
+     * @param array $tableau Lignes issues de la base de données.
+     * @return array Tableau d'objets Etudiant.
+     */
+    public function hydrateAll(array $tableau): array
     {
-        $sql = "SELECT password FROM Etudiant WHERE email = :email";
-        $pdoStatement = $this->pdo->prepare($sql);
-        $pdoStatement->execute([':email' => $email]);
-        $row = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+        $listeEtudiants = [];
 
-        if ($row === false) {
-            return false;
+        foreach ($tableau as $tableauAssoc) {
+            $listeEtudiants[] = $this->hydrate($tableauAssoc);
         }
 
-        $salt = '$2y$07$usesomesillystringforsalt$';
-        $motDePasseCrypte = crypt($motDePasse, $salt);
-
-        return hash_equals($row['password'], $motDePasseCrypte);
+        return $listeEtudiants;
     }
 }
+?>
