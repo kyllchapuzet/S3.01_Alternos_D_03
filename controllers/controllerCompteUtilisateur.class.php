@@ -16,7 +16,7 @@ class ControllerCompteUtilisateur extends Controller
         return preg_match($regex, $password) === 1;
     }
 
-    public function creationCompte(): void
+    public function creationDeCompte(): void
     {
 
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
