@@ -53,7 +53,7 @@ class CompteUtilisateurDAO
             return null;
         }
 
-        $sql = "SELECT id, email, password, typeCompte
+        $sql = "SELECT email, password, typeCompte
                 FROM CompteUtilisateur
                 WHERE id = :id";
 
@@ -81,7 +81,7 @@ class CompteUtilisateurDAO
             return null;
         }
 
-        $sql = "SELECT id, email, password, typeCompte
+        $sql = "SELECT email, password, typeCompte
                 FROM CompteUtilisateur
                 WHERE email = :email";
 
@@ -108,7 +108,7 @@ class CompteUtilisateurDAO
             return [];
         }
 
-        $sql = "SELECT id, email, password, typeCompte
+        $sql = "SELECT email, password, typeCompte
                 FROM CompteUtilisateur";
 
         $pdoStatement = $this->pdo->prepare($sql);
@@ -149,18 +149,17 @@ class CompteUtilisateurDAO
      * @return CompteUtilisateur Objet CompteUtilisateur hydraté.
      */
     public function hydrate(array $tableauAssoc): CompteUtilisateur
-    {
-        $typeCompte = isset($tableauAssoc['typeCompte'])
-            ? TypeCompte::from($tableauAssoc['typeCompte'])
-            : null;
+{
+    $typeCompte = isset($tableauAssoc['typeCompte'])
+        ? TypeCompte::from($tableauAssoc['typeCompte'])
+        : null;
 
-        return new CompteUtilisateur(
-            isset($tableauAssoc['id']) ? (int) $tableauAssoc['id'] : null,
-            $tableauAssoc['email'] ?? null,
-            $tableauAssoc['password'] ?? null,
-            $typeCompte
-        );
-    }
+    return new CompteUtilisateur(
+        $tableauAssoc['email'] ?? null,
+        $tableauAssoc['password'] ?? null,
+        $typeCompte
+    );
+}
 
     /**
      * Transforme plusieurs lignes de résultat en objets CompteUtilisateur.

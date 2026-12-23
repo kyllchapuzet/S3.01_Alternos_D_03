@@ -73,8 +73,8 @@ class ControllerCompteUtilisateur extends Controller
         $passwordCrypte = crypt($password, $salt);
 
         $_SESSION['login'] = $email;
-        $compte = new CompteUtilisateur($email, $passwordCrypte, $statut);
-        $dao->insert($compte);
+        $compteUtilisateur = new CompteUtilisateur($email, $passwordCrypte, $statut);
+        $dao->insert($compteUtilisateur);
 
         header('Location: pageCompletionProfil.php');
         exit();
