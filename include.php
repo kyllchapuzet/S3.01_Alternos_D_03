@@ -42,6 +42,8 @@
     require_once __DIR__ . '/modeles/adresse.dao.php';
     require_once __DIR__ . '/modeles/consulter.class.php';
     require_once __DIR__ . '/modeles/consulter.dao.php';
+    require_once __DIR__ . '/modeles/compteUtilisateur.class.php';
+    require_once __DIR__ . '/modeles/compteUtilisateur.dao.php';
 
     // Les contrôleurs (la classe mère AVANT ses enfants)
     require_once __DIR__ . '/controllers/controller.class.php';
@@ -49,4 +51,4 @@
     require_once __DIR__ . '/controllers/controller_messagerie.class.php';
     require_once __DIR__ . '/controllers/controller_affichagePageSimple.class.php';
     require_once __DIR__ . '/controllers/controller_annonce.class.php';
-    require_once __DIR__ . '/controllers/controllerCompteUtilisateur.php';
+    require_once __DIR__ . '/controllers/controllerCompteUtilisateur.class.php';
