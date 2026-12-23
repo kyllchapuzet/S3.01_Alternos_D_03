@@ -34,7 +34,7 @@ public function connexion(): void
         return;
     }
 
-    $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnexion());
+    $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
     $compte = $dao->findByEmail($email);
 
     if ($compte === null) {
