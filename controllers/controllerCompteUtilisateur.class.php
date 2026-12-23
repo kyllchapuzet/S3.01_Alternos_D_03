@@ -53,23 +53,15 @@ class ControllerCompteUtilisateur extends Controller
         }
 
 
-        $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
         if ($dao->findByEmail($email) !== null) {
             $this->afficherErreur("Un compte avec cette adresse e-mail existe déjà.");
             return;
         }
 
+        $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
+
         $salt = '$2y$07$usesomesillystringforsalt$';
         $passwordCrypte = crypt($password, $salt);
-
-        if ($statut === 'etudiant') {
-            $dao->createEtudiant($email, $passwordCrypte);
-        } elseif ($statut === 'entreprise') {
-            $dao->createEntreprise($email, $passwordCrypte);
-        } else {
-            $this->afficherErreur("Statut utilisateur invalide.");
-            return;
-        }
 
         $_SESSION['login'] = $email;
         new CompteUtilisateur($email, $passwordCrypte, $statut);
@@ -110,6 +102,14 @@ public function connexion(): void
     header('Location: index.php');
     exit;
 }
+
+    public function choixTypeCompte(): void
+    {
+        echo $this->getTwig()->render('pageChoixTypeCompte.html.twig', [
+            'erreur' => null,
+            'statut' => $_SESSION['statut'] ?? null
+        ]);
+    }
 
     public function deconnexion(): void
     {
