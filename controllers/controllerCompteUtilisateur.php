@@ -6,7 +6,7 @@ class ControllerCompteUtilisateur extends Controller
 
     }
 
-    public function creationDeCompte(): void
+    public function creationCompte(): void
     {
 
     }
