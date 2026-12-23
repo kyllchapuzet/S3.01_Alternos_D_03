@@ -75,7 +75,7 @@ class CompteUtilisateurDAO
      * @param string $email Adresse email du compte utilisateur.
      * @return CompteUtilisateur|null Le compte trouvé ou null s'il n'existe pas ou si la connexion est indisponible.
      */
-    public function findByEmail(string $email): ?CompteUtilisateur
+    public function findByEmail(?string $email): ?CompteUtilisateur
     {
         if ($this->pdo === null) {
             return null;
@@ -130,13 +130,12 @@ class CompteUtilisateurDAO
         }
 
         $sql = "INSERT INTO CompteUtilisateur
-                    (id, email, password, typeCompte)
+                    (email, password, typeCompte)
                 VALUES
-                    (:id, :email, :password, :typeCompte)";
+                    (:email, :password, :typeCompte)";
 
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':id' => $compteUtilisateur->getId(),
             ':email' => $compteUtilisateur->getEmail(),
             ':password' => $compteUtilisateur->getPassword(),
             ':typeCompte' => $compteUtilisateur->getTypeCompte()?->value

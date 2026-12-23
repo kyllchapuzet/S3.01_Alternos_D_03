@@ -44,12 +44,25 @@ class CompteUtilisateur
      * @param string|null $password Mot de passe du compte utilisateur.
      * @param TypeCompte|null $typeCompte Type du compte utilisateur.
      */
-    public function __construct(?int $id = null, ?string $email = null, ?string $password = null, ?TypeCompte $typeCompte = null)
+    public function __construct(?string $email = null, ?string $password = null, ?TypeCompte $typeCompte = null)
     {
-        $this->id = $id;
         $this->email = $email;
         $this->password = $password;
         $this->typeCompte = $typeCompte;
+    }
+
+
+    /**********************************************************************************************************
+                                             Getters
+    ***********************************************************************************************************/
+    /**
+     * Getter pour l'identifiant du compte utilisateur
+     *
+     * @return int|null Identifiant du compte utilisateur.
+     */
+    public function getId(): ?int
+    {
+        return $this->id;
     }
 
     /**
@@ -60,6 +73,42 @@ class CompteUtilisateur
     public function getEmail(): ?string
     {
         return $this->email;
+    }
+
+
+    /**
+     * Getter pour le mot de passe
+     *
+     * @return string|null Mot de passe du compte utilisateur.
+     */
+    public function getPassword(): ?string
+    {
+        return $this->password;
+    }
+
+    /**
+     * Getter pour le type de compte
+     *
+     * @return TypeCompte|null Type du compte utilisateur.
+     */
+    public function getTypeCompte(): ?TypeCompte
+    {
+        return $this->typeCompte;
+    }
+
+    /**********************************************************************************************************
+                                             Setters
+    ***********************************************************************************************************/
+
+    /**
+     * Setter pour l'identifiant
+     *
+     * @param int|null $id Identifiant du compte utilisateur.
+     * @return void
+     */
+    public function setId(?int $id): void
+    {
+        $this->id = $id;
     }
 
     /**
@@ -74,16 +123,6 @@ class CompteUtilisateur
     }
 
     /**
-     * Getter pour le mot de passe
-     *
-     * @return string|null Mot de passe du compte utilisateur.
-     */
-    public function getPassword(): ?string
-    {
-        return $this->password;
-    }
-
-    /**
      * Setter pour le mot de passe
      *
      * @param string|null $password Mot de passe du compte utilisateur.
@@ -95,12 +134,14 @@ class CompteUtilisateur
     }
 
     /**
-     * Getter pour le type de compte
+     * Setter pour le type de compte
      *
-     * @return TypeCompte|null Type du compte utilisateur.
+     * @param TypeCompte|null $typeCompte Type du compte utilisateur.
+     * @return void
      */
-    public function getTypeCompte(): ?TypeCompte
+    public function setTypeCompte(?TypeCompte $typeCompte): void
     {
-        return $this->typeCompte;
+        $this->typeCompte = $typeCompte;
     }
+ 
 }

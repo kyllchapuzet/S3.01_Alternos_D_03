@@ -28,9 +28,19 @@ class ControllerCompteUtilisateur extends Controller
         }
 
         $email = trim($_POST['login'] ?? '');
-        $password = $_POST['pwd'] ?? '';
+        $password = $_POST['password'] ?? '';
         $passwordConfirm = $_POST['pwdConfirm'] ?? '';
         $statut = $_SESSION['statut'] ?? null;
+
+        if ($statut ==='etudiant') {
+            $statut = TypeCompte::ETUDIANT;
+        } elseif ($statut === 'entreprise') {
+            $statut = TypeCompte::ENTREPRISE;
+        } else {
+            $this->afficherErreur("Statut de compte invalide.");
+            return;
+        }
+
 
         if ($email === '' || $password === '' || $passwordConfirm === '') {
             $this->afficherErreur("Veuillez remplir tous les champs.");
@@ -53,18 +63,19 @@ class ControllerCompteUtilisateur extends Controller
         }
 
 
+        $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
         if ($dao->findByEmail($email) !== null) {
             $this->afficherErreur("Un compte avec cette adresse e-mail existe déjà.");
             return;
         }
 
-        $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
-
         $salt = '$2y$07$usesomesillystringforsalt$';
         $passwordCrypte = crypt($password, $salt);
 
         $_SESSION['login'] = $email;
-        new CompteUtilisateur($email, $passwordCrypte, $statut);
+        $compte = new CompteUtilisateur($email, $passwordCrypte, $statut);
+        $dao->insert($compte);
+
         header('Location: pageCompletionProfil.php');
         exit();
 
