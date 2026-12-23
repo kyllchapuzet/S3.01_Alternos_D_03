@@ -37,6 +37,11 @@ class ControllerCompteUtilisateur extends Controller
             return;
         }
 
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $this->afficherErreur("L'adresse e-mail n'est pas valide.");
+            return;
+        }
+
         if ($password !== $passwordConfirm) {
             $this->afficherErreur("Les mots de passe ne sont pas identiques.");
             return;
