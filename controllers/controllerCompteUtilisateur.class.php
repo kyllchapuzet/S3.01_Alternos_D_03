@@ -18,14 +18,16 @@ class ControllerCompteUtilisateur extends Controller
 
     public function creationDeCompte(): void
     {
+        if (isset($_POST['statut'])) 
+        {
+            $_SESSION['statut'] = $_POST['statut'];
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             echo $this->getTwig()->render('pageCreationDeCompte.html.twig', [
                 'erreur' => null,
-                'statut' => $_SESSION['statut'] ?? null
+                'statut' => $_SESSION['statut']
             ]);
             return;
-        }
+        }   
 
         $email = trim($_POST['login'] ?? '');
         $password = $_POST['password'] ?? '';
