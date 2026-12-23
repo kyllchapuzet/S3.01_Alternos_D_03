@@ -9,13 +9,16 @@ class ControllerCompteUtilisateur extends Controller
         ]);
     }
 
-    public function estRobuste(): bool
+    public function estRobuste(string $password): bool
     {
-
+        $regex =
+            '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/D';
+        return preg_match($regex, $password) === 1;
     }
 
     public function creationCompte(): void
     {
+
 
     }
 
