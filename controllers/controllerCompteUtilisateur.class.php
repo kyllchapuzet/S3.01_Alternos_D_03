@@ -19,6 +19,55 @@ class ControllerCompteUtilisateur extends Controller
     public function creationCompte(): void
     {
 
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            echo $this->getTwig()->render('pageCreationDeCompte.html.twig', [
+                'erreur' => null,
+                'statut' => $_SESSION['statut'] ?? null
+            ]);
+            return;
+        }
+
+        $email = trim($_POST['login'] ?? '');
+        $password = $_POST['pwd'] ?? '';
+        $passwordConfirm = $_POST['pwdConfirm'] ?? '';
+        $statut = $_SESSION['statut'] ?? null;
+
+        if ($email === '' || $password === '' || $passwordConfirm === '') {
+            $this->afficherErreur("Veuillez remplir tous les champs.");
+            return;
+        }
+
+        if ($password !== $passwordConfirm) {
+            $this->afficherErreur("Les mots de passe ne sont pas identiques.");
+            return;
+        }
+
+        if (!$this->estRobuste($password)) {
+            $this->afficherErreur("Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.");
+            return;
+        }
+
+        $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
+        if ($dao->findByEmail($email) !== null) {
+            $this->afficherErreur("Un compte avec cette adresse e-mail existe déjà.");
+            return;
+        }
+
+        $salt = '$2y$07$usesomesillystringforsalt$';
+        $passwordCrypte = crypt($password, $salt);
+
+        if ($statut === 'etudiant') {
+            $dao->createEtudiant($email, $passwordCrypte);
+        } elseif ($statut === 'entreprise') {
+            $dao->createEntreprise($email, $passwordCrypte);
+        } else {
+            $this->afficherErreur("Statut utilisateur invalide.");
+            return;
+        }
+
+        $_SESSION['login'] = $email;
+        header('Location: pageCompletionProfil.php');
+        exit();
 
     }
 
