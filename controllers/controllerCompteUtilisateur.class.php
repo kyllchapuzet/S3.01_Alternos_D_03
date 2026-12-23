@@ -52,6 +52,7 @@ class ControllerCompteUtilisateur extends Controller
             return;
         }
 
+
         $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
         if ($dao->findByEmail($email) !== null) {
             $this->afficherErreur("Un compte avec cette adresse e-mail existe déjà.");
@@ -71,6 +72,7 @@ class ControllerCompteUtilisateur extends Controller
         }
 
         $_SESSION['login'] = $email;
+        new CompteUtilisateur($email, $passwordCrypte, $statut);
         header('Location: pageCompletionProfil.php');
         exit();
 
