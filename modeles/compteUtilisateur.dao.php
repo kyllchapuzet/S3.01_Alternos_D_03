@@ -53,7 +53,7 @@ class CompteUtilisateurDAO
             return null;
         }
 
-        $sql = "SELECT id, email, password, typeCompte
+        $sql = "SELECT email, password, typeCompte
                 FROM CompteUtilisateur
                 WHERE id = :id";
 
@@ -75,13 +75,13 @@ class CompteUtilisateurDAO
      * @param string $email Adresse email du compte utilisateur.
      * @return CompteUtilisateur|null Le compte trouvé ou null s'il n'existe pas ou si la connexion est indisponible.
      */
-    public function findByEmail(string $email): ?CompteUtilisateur
+    public function findByEmail(?string $email): ?CompteUtilisateur
     {
         if ($this->pdo === null) {
             return null;
         }
 
-        $sql = "SELECT id, email, password, typeCompte
+        $sql = "SELECT email, password, typeCompte
                 FROM CompteUtilisateur
                 WHERE email = :email";
 
@@ -108,7 +108,7 @@ class CompteUtilisateurDAO
             return [];
         }
 
-        $sql = "SELECT id, email, password, typeCompte
+        $sql = "SELECT email, password, typeCompte
                 FROM CompteUtilisateur";
 
         $pdoStatement = $this->pdo->prepare($sql);
@@ -130,13 +130,12 @@ class CompteUtilisateurDAO
         }
 
         $sql = "INSERT INTO CompteUtilisateur
-                    (id, email, password, typeCompte)
+                    (email, password, typeCompte)
                 VALUES
-                    (:id, :email, :password, :typeCompte)";
+                    (:email, :password, :typeCompte)";
 
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':id' => $compteUtilisateur->getId(),
             ':email' => $compteUtilisateur->getEmail(),
             ':password' => $compteUtilisateur->getPassword(),
             ':typeCompte' => $compteUtilisateur->getTypeCompte()?->value
@@ -150,18 +149,17 @@ class CompteUtilisateurDAO
      * @return CompteUtilisateur Objet CompteUtilisateur hydraté.
      */
     public function hydrate(array $tableauAssoc): CompteUtilisateur
-    {
-        $typeCompte = isset($tableauAssoc['typeCompte'])
-            ? TypeCompte::from($tableauAssoc['typeCompte'])
-            : null;
+{
+    $typeCompte = isset($tableauAssoc['typeCompte'])
+        ? TypeCompte::from($tableauAssoc['typeCompte'])
+        : null;
 
-        return new CompteUtilisateur(
-            isset($tableauAssoc['id']) ? (int) $tableauAssoc['id'] : null,
-            $tableauAssoc['email'] ?? null,
-            $tableauAssoc['password'] ?? null,
-            $typeCompte
-        );
-    }
+    return new CompteUtilisateur(
+        $tableauAssoc['email'] ?? null,
+        $tableauAssoc['password'] ?? null,
+        $typeCompte
+    );
+}
 
     /**
      * Transforme plusieurs lignes de résultat en objets CompteUtilisateur.
