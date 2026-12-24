@@ -53,7 +53,7 @@ class CompteUtilisateurDAO
             return null;
         }
 
-        $sql = "SELECT email, password, typeCompte
+        $sql = "SELECT id, email, password, typeCompte
                 FROM CompteUtilisateur
                 WHERE id = :id";
 
@@ -81,7 +81,7 @@ class CompteUtilisateurDAO
             return null;
         }
 
-        $sql = "SELECT email, password, typeCompte
+        $sql = "SELECT id, email, password, typeCompte
                 FROM CompteUtilisateur
                 WHERE email = :email";
 
@@ -108,7 +108,7 @@ class CompteUtilisateurDAO
             return [];
         }
 
-        $sql = "SELECT email, password, typeCompte
+        $sql = "SELECT id, email, password, typeCompte
                 FROM CompteUtilisateur";
 
         $pdoStatement = $this->pdo->prepare($sql);
@@ -154,11 +154,14 @@ class CompteUtilisateurDAO
         ? TypeCompte::from($tableauAssoc['typeCompte'])
         : null;
 
-    return new CompteUtilisateur(
+    $compteUtilisateur = new CompteUtilisateur(
         $tableauAssoc['email'] ?? null,
         $tableauAssoc['password'] ?? null,
         $typeCompte
     );
+    $compteUtilisateur->setId(isset($tableauAssoc['id']) ? (int) $tableauAssoc['id'] : null);
+
+    return $compteUtilisateur;
 }
 
     /**

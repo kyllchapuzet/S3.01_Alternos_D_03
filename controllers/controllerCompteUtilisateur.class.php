@@ -78,6 +78,18 @@ class ControllerCompteUtilisateur extends Controller
         $compteUtilisateur = new CompteUtilisateur($email, $passwordCrypte, $statut);
         $dao->insert($compteUtilisateur);
 
+        $idCompteUtilisateur = $dao->findByEmail($email)->getId();
+
+        if ($statut === TypeCompte::ETUDIANT) {
+            $etudiantDAO = new EtudiantDAO(Bd::getInstance()->getConnection());
+            $etudiant = new Etudiant(null, null, null, null, null, null, $idCompteUtilisateur);
+            $etudiantDAO->insert($etudiant);
+        } elseif ($statut === TypeCompte::ENTREPRISE) {
+            $entrepriseDAO = new EntrepriseDAO(Bd::getInstance()->getConnection());
+            $entreprise = new Entreprise(null, null, null, null, null, null, $idCompteUtilisateur);
+            $entrepriseDAO->insert($entreprise);
+        }
+
         header('Location: pageCompletionProfil.php');
         exit();
 

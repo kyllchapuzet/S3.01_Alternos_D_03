@@ -39,13 +39,13 @@ class CompteUtilisateur
      *
      * Le constructeur initialise les attributs du compte utilisateur.
      *
-     * @param int|null $id Identifiant du compte utilisateur.
      * @param string|null $email Adresse e-mail du compte utilisateur.
      * @param string|null $password Mot de passe du compte utilisateur.
      * @param TypeCompte|null $typeCompte Type du compte utilisateur.
      */
     public function __construct(?string $email = null, ?string $password = null, ?TypeCompte $typeCompte = null)
     {
+        $this->id = null;
         $this->email = $email;
         $this->password = $password;
         $this->typeCompte = $typeCompte;
