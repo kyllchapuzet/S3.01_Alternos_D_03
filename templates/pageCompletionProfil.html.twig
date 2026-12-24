@@ -32,11 +32,11 @@
 
 {% if success %}
     <div class="d-flex justify-content-center">
-        <a class="btn-solid theme-primary" role="button" href="index.php?controller=CompteUtilisateur&action=connexion">Se connecter</a>
+        <a class="btn-solid theme-primary" role="button" href="index.php?controller=AffichagePageSimple&methode=afficherAccueil">Retour à l'accueil</a>
     </div>
 
 {% else %}
-    <form method="post" action="index.php?controller=CompteUtilisateur&action=completionProfil">
+    <form method="post" action="index.php?controller=CompteUtilisateur&methode=completionProfil">
         {% if statut == 'etudiant' %}
                 <div class="mb-3">
                     <label for="nom" class="form-label fw-semibold">Nom</label>

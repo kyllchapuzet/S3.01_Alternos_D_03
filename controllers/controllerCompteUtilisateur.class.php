@@ -128,6 +128,44 @@ public function connexion(): void
     exit;
 }
 
+
+public function completionProfil(): void
+{
+    $statut = $_SESSION['statut'] ?? null;
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $pdo = Bd::getInstance()->getConnection();
+        $email = $_SESSION['login'] ?? null;
+        $compte = (new CompteUtilisateurDAO($pdo))->findByEmail($email);
+        $idCompte = $compte?->getId();
+
+        if ($statut === 'etudiant') 
+            {
+                (new EtudiantDAO($pdo))->update(
+                    $idCompte,
+                    $_POST['nom'] ?? '',
+                    $_POST['prenom'] ?? '',
+                    $_POST['adresse'] ?? '',
+                    $_POST['telephone'] ?? '');
+            }
+        elseif ($statut === 'entreprise') 
+            {
+                (new EntrepriseDAO($pdo))->update(
+                    $idCompte,
+                    $_POST['nom'] ?? '',
+                    $_POST['domaine'] ?? '',
+                    $_POST['nbEmployes']) ?? Null;
+            } 
+        header('Location: index.php?controller=CompteUtilisateur&methode=completionProfil&success=1');
+        exit;
+    }
+
+    echo $this->getTwig()->render('pageCompletionProfil.html.twig', [
+        'success' => isset($_GET['success']) && $_GET['success'] === '1',
+        'statut' => $statut
+    ]);
+}
+
     public function choixTypeCompte(): void
     {
         echo $this->getTwig()->render('pageChoixTypeCompte.html.twig', [

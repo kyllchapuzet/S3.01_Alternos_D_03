@@ -141,6 +141,28 @@ class EntrepriseDAO
     }
 
     /**
+     * Met à jour les informations d'une entreprise à partir de l'identifiant de son compte.
+     */
+    public function update(int $idCompte, ?string $nom, ?string $domaine, ?int $nbEmployes): void
+    {
+        if ($this->pdo === null) {
+            return;
+        }
+
+        $sql = "UPDATE Entreprise
+                SET nom = :nom, domaine = :domaine, nbEmployes = :nbEmployes
+                WHERE idCompte = :idCompte";
+
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':nom' => $nom,
+            ':domaine' => $domaine,
+            ':nbEmployes' => $nbEmployes,
+            ':idCompte' => $idCompte
+        ]);
+    }
+
+    /**
      * Transforme une ligne de résultat en objet Entreprise
      *
      * @param array $tableauAssoc Ligne issue de la base de données.

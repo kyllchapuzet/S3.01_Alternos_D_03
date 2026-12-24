@@ -141,6 +141,29 @@ class EtudiantDAO
     }
 
     /**
+     * Met à jour les informations d'un étudiant à partir de l'identifiant de son compte.
+     */
+    public function update(int $idCompte, ?string $nom, ?string $prenom, ?string $adresse, ?string $numTel): void
+    {
+        if ($this->pdo === null) {
+            return;
+        }
+
+        $sql = "UPDATE Etudiant
+                SET nom = :nom, prenom = :prenom, adresse = :adresse, numTel = :numTel
+                WHERE idCompte = :idCompte";
+
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':nom' => $nom,
+            ':prenom' => $prenom,
+            ':adresse' => $adresse,
+            ':numTel' => $numTel,
+            ':idCompte' => $idCompte
+        ]);
+    }
+
+    /**
      * Transforme une ligne de résultat en objet Etudiant
      *
      * @param array $tableauAssoc Ligne issue de la base de données.
