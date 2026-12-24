@@ -62,10 +62,10 @@ class ControllerCompteUtilisateur extends Controller
         if (!$this->estRobuste($password)) {
             $this->afficherErreur("Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.");
             return;
-        }
+            }
 
 
-        $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
+            $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
         if ($dao->findByEmail($email) !== null) {
             $this->afficherErreur("Un compte avec cette adresse e-mail existe déjà.");
             return;

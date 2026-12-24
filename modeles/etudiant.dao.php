@@ -43,10 +43,10 @@ class EtudiantDAO
     /**
      * Recherche un étudiant à partir de son identifiant
      *
-     * @param string $id Identifiant de l'étudiant.
+     * @param int $id Identifiant de l'étudiant.
      * @return Etudiant|null L'étudiant trouvé ou null si il n'existe pas.
      */
-    public function findById(string $id): ?Etudiant
+    public function findById(int $id): ?Etudiant
     {
         if ($this->pdo === null) {
             return null;
@@ -125,13 +125,12 @@ class EtudiantDAO
         }
 
         $sql = "INSERT INTO Etudiant
-                    (id, nom, prenom, adresse, numTel, lienCV, idCompte)
+                    (nom, prenom, adresse, numTel, lienCV, idCompte)
                 VALUES
-                    (:id, :nom, :prenom, :adresse, :numTel, :lienCV, :idCompte)";
+                    (:nom, :prenom, :adresse, :numTel, :lienCV, :idCompte)";
 
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':id' => $etudiant->getId(),
             ':nom' => $etudiant->getNom(),
             ':prenom' => $etudiant->getPrenom(),
             ':adresse' => $etudiant->getAdresse(),
@@ -150,7 +149,7 @@ class EtudiantDAO
     public function hydrate(array $tableauAssoc): Etudiant
     {
         return new Etudiant(
-            $tableauAssoc['id'] ?? null,
+            isset($tableauAssoc['id']) ? (int) $tableauAssoc['id'] : null,
             $tableauAssoc['nom'] ?? null,
             $tableauAssoc['prenom'] ?? null,
             $tableauAssoc['adresse'] ?? null,

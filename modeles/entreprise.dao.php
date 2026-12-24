@@ -43,10 +43,10 @@ class EntrepriseDAO
     /**
      * Recherche une entreprise à partir de son identifiant
      *
-     * @param string $id Identifiant de l'entreprise.
+     * @param int $id Identifiant de l'entreprise.
      * @return Entreprise|null L'entreprise trouvée ou null si elle n'existe pas.
      */
-    public function findById(string $id): ?Entreprise
+    public function findById(int $id): ?Entreprise
     {
         if ($this->pdo === null) {
             return null;
@@ -125,13 +125,12 @@ class EntrepriseDAO
         }
 
         $sql = "INSERT INTO Entreprise
-                    (id, nom, domaine, nbEmployes, description, logo, idCompte)
+                    (nom, domaine, nbEmployes, description, logo, idCompte)
                 VALUES
-                    (:id, :nom, :domaine, :nbEmployes, :description, :logo, :idCompte)";
+                    (:nom, :domaine, :nbEmployes, :description, :logo, :idCompte)";
 
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':id' => $entreprise->getId(),
             ':nom' => $entreprise->getNom(),
             ':domaine' => $entreprise->getDomaine(),
             ':nbEmployes' => $entreprise->getNbEmployes(),
@@ -151,7 +150,7 @@ class EntrepriseDAO
     {
         $objetEntreprise = new Entreprise();
 
-        $objetEntreprise->setId($tableauAssoc['id'] ?? null);
+        $objetEntreprise->setId(isset($tableauAssoc['id']) ? (int) $tableauAssoc['id'] : null);
         $objetEntreprise->setNom($tableauAssoc['nom'] ?? null);
         $objetEntreprise->setDomaine($tableauAssoc['domaine'] ?? null);
 
