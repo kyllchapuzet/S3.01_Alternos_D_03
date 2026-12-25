@@ -11,7 +11,7 @@
 class Entreprise
 {
     // Attributs
-    private ?string $id; // identifiant de l'entreprise
+    private ?int $id; // identifiant de l'entreprise
     private ?string $nom; // nom de l'entreprise
     private ?string $domaine; // domaine d'activité de l'entreprise
     private ?int $nbEmployes; // nombre d'employés de l'entreprise
@@ -25,7 +25,7 @@ class Entreprise
      * Le constructeur initialise tous les attributs de l'entreprise au moment
      * de sa création.
      *
-     * @param string|null $pId Identifiant de l'entreprise
+     * @param int|null $pId Identifiant de l'entreprise
      * @param string|null $pNom Nom de l'entreprise
      * @param string|null $pDomaine Domaine d'activité de l'entreprise
      * @param int|null $pNbEmployes Nombre d'employés de l'entreprise
@@ -34,7 +34,7 @@ class Entreprise
      * @param string|null $pIdCompte Identifiant du compte utilisateur associé à l'entreprise
      */
     public function __construct(
-        ?string $pId = null,
+        ?int $pId = null,
         ?string $pNom = null,
         ?string $pDomaine = null,
         ?int $pNbEmployes = null,
@@ -58,9 +58,9 @@ class Entreprise
     /**
      * Getter pour l'identifiant de l'entreprise
      *
-     * @return string|null Identifiant de l'entreprise.
+     * @return int|null Identifiant de l'entreprise.
      */
-    public function getId(): ?string
+    public function getId(): ?int
     {
         return $this->id;
     }
@@ -132,9 +132,9 @@ class Entreprise
     /**
      * Setter pour l'identifiant de l'entreprise
      *
-     * @param string|null $id Identifiant de l'entreprise.
+     * @param int|null $id Identifiant de l'entreprise.
      */
-    public function setId(?string $id): void
+    public function setId(?int $id): void
     {
         $this->id = $id;
     }

@@ -62,10 +62,10 @@ class ControllerCompteUtilisateur extends Controller
         if (!$this->estRobuste($password)) {
             $this->afficherErreur("Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.");
             return;
-        }
+            }
 
 
-        $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
+            $dao = new CompteUtilisateurDAO(Bd::getInstance()->getConnection());
         if ($dao->findByEmail($email) !== null) {
             $this->afficherErreur("Un compte avec cette adresse e-mail existe déjà.");
             return;
@@ -77,6 +77,18 @@ class ControllerCompteUtilisateur extends Controller
         $_SESSION['login'] = $email;
         $compteUtilisateur = new CompteUtilisateur($email, $passwordCrypte, $statut);
         $dao->insert($compteUtilisateur);
+
+        $idCompteUtilisateur = $dao->findByEmail($email)->getId();
+
+        if ($statut === TypeCompte::ETUDIANT) {
+            $etudiantDAO = new EtudiantDAO(Bd::getInstance()->getConnection());
+            $etudiant = new Etudiant(null, null, null, null, null, null, $idCompteUtilisateur);
+            $etudiantDAO->insert($etudiant);
+        } elseif ($statut === TypeCompte::ENTREPRISE) {
+            $entrepriseDAO = new EntrepriseDAO(Bd::getInstance()->getConnection());
+            $entreprise = new Entreprise(null, null, null, null, null, null, $idCompteUtilisateur);
+            $entrepriseDAO->insert($entreprise);
+        }
 
         header('Location: pageCompletionProfil.php');
         exit();
@@ -114,6 +126,44 @@ public function connexion(): void
     $_SESSION['login'] = $compte->getEmail();
     header('Location: index.php');
     exit;
+}
+
+
+public function completionProfil(): void
+{
+    $statut = $_SESSION['statut'] ?? null;
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $pdo = Bd::getInstance()->getConnection();
+        $email = $_SESSION['login'] ?? null;
+        $compte = (new CompteUtilisateurDAO($pdo))->findByEmail($email);
+        $idCompte = $compte?->getId();
+
+        if ($statut === 'etudiant') 
+            {
+                (new EtudiantDAO($pdo))->update(
+                    $idCompte,
+                    $_POST['nom'] ?? '',
+                    $_POST['prenom'] ?? '',
+                    $_POST['adresse'] ?? '',
+                    $_POST['telephone'] ?? '');
+            }
+        elseif ($statut === 'entreprise') 
+            {
+                (new EntrepriseDAO($pdo))->update(
+                    $idCompte,
+                    $_POST['nom'] ?? '',
+                    $_POST['domaine'] ?? '',
+                    $_POST['nbEmployes']) ?? Null;
+            } 
+        header('Location: index.php?controller=CompteUtilisateur&methode=completionProfil&success=1');
+        exit;
+    }
+
+    echo $this->getTwig()->render('pageCompletionProfil.html.twig', [
+        'success' => isset($_GET['success']) && $_GET['success'] === '1',
+        'statut' => $statut
+    ]);
 }
 
     public function choixTypeCompte(): void

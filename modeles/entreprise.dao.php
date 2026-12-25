@@ -43,10 +43,10 @@ class EntrepriseDAO
     /**
      * Recherche une entreprise à partir de son identifiant
      *
-     * @param string $id Identifiant de l'entreprise.
+     * @param int $id Identifiant de l'entreprise.
      * @return Entreprise|null L'entreprise trouvée ou null si elle n'existe pas.
      */
-    public function findById(string $id): ?Entreprise
+    public function findById(int $id): ?Entreprise
     {
         if ($this->pdo === null) {
             return null;
@@ -125,19 +125,40 @@ class EntrepriseDAO
         }
 
         $sql = "INSERT INTO Entreprise
-                    (id, nom, domaine, nbEmployes, description, logo, idCompte)
+                    (nom, domaine, nbEmployes, description, logo, idCompte)
                 VALUES
-                    (:id, :nom, :domaine, :nbEmployes, :description, :logo, :idCompte)";
+                    (:nom, :domaine, :nbEmployes, :description, :logo, :idCompte)";
 
         $pdoStatement = $this->pdo->prepare($sql);
         $pdoStatement->execute([
-            ':id' => $entreprise->getId(),
             ':nom' => $entreprise->getNom(),
             ':domaine' => $entreprise->getDomaine(),
             ':nbEmployes' => $entreprise->getNbEmployes(),
             ':description' => $entreprise->getDescription(),
             ':logo' => $entreprise->getLogo(),
             ':idCompte' => $entreprise->getIdCompte()
+        ]);
+    }
+
+    /**
+     * Met à jour les informations d'une entreprise à partir de l'identifiant de son compte.
+     */
+    public function update(int $idCompte, ?string $nom, ?string $domaine, ?int $nbEmployes): void
+    {
+        if ($this->pdo === null) {
+            return;
+        }
+
+        $sql = "UPDATE Entreprise
+                SET nom = :nom, domaine = :domaine, nbEmployes = :nbEmployes
+                WHERE idCompte = :idCompte";
+
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute([
+            ':nom' => $nom,
+            ':domaine' => $domaine,
+            ':nbEmployes' => $nbEmployes,
+            ':idCompte' => $idCompte
         ]);
     }
 
@@ -151,7 +172,7 @@ class EntrepriseDAO
     {
         $objetEntreprise = new Entreprise();
 
-        $objetEntreprise->setId($tableauAssoc['id'] ?? null);
+        $objetEntreprise->setId(isset($tableauAssoc['id']) ? (int) $tableauAssoc['id'] : null);
         $objetEntreprise->setNom($tableauAssoc['nom'] ?? null);
         $objetEntreprise->setDomaine($tableauAssoc['domaine'] ?? null);
 

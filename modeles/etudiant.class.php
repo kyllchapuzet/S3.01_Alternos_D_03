@@ -12,7 +12,7 @@ class Etudiant
 {
     // Attributs
     
-    private ?string $id; // identifiant de l'etudiant
+    private ?int $id; // identifiant de l'etudiant
     private ?string $nom; // nom de l'étudiant
     private ?string $prenom; // prénom de l'étudiant
     private ?string $adresse; // adresse de l'étudiant
@@ -26,7 +26,7 @@ class Etudiant
      * Le constructeur initialise tous les attributs de l'étudiant au moment
      * de sa création.
      *
-     * @param string|null $pId Identifiant de l'étudiant
+     * @param int|null $pId Identifiant de l'étudiant
      * @param string|null $pNom Nom de l'étudiant
      * @param string|null $pPrenom Prénom de l'étudiant
      * @param string|null $pAdresse Adresse de l'étudiant
@@ -34,7 +34,7 @@ class Etudiant
      * @param string|null $pLienCV Lien vers le CV de l'étudiant
      * @param string|null $pIdCompte Identifiant du compte utilisateur associé à l'étudiant
      */
-    public function __construct(?string $pId = null, ?string $pNom = null, ?string $pPrenom = null, ?string $pAdresse = null, ?string $pNumTel = null, ?string $pLienCV = null, ?string $pIdCompte = null)
+    public function __construct(?int $pId = null, ?string $pNom = null, ?string $pPrenom = null, ?string $pAdresse = null, ?string $pNumTel = null, ?string $pLienCV = null, ?string $pIdCompte = null)
     {
         $this->id = $pId;
         $this->idCompte = $pIdCompte;
@@ -54,9 +54,9 @@ class Etudiant
     /**
      * Getter pour l'identifiant de l'étudiant
      *
-     * @return string|null Identifiant de l'étudiant.
+     * @return int|null Identifiant de l'étudiant.
      */
-    public function getId(): ?string
+    public function getId(): ?int
     {
         return $this->id;
     }
@@ -128,9 +128,9 @@ class Etudiant
     /**
      * Setter pour l'identifiant de l'étudiant
      *
-     * @param string|null $pId Identifiant de l'étudiant.
+     * @param int|null $pId Identifiant de l'étudiant.
      */
-    public function setId(?string $pId): void
+    public function setId(?int $pId): void
     {
         $this->id = $pId;
     }
