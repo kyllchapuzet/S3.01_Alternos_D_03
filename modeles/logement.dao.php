@@ -39,6 +39,20 @@ class LogementDao
         return $logements;
     }
 
+    public function findByLoyerMax(float $loyerMax): array{
+        
+        $sql = "SELECT * FROM Logement WHERE loyer <= :loyerMax";
+        $pdoStatement = $this->pdo->prepare($sql);
+        $pdoStatement->execute(array(':loyerMax' => $loyerMax));
+        $pdoStatement->setFetchMode(PDO::FETCH_ASSOC);
+        $rows = $pdoStatement->fetchAll();
+        $logements = [];
+        foreach ($rows as $row) {
+            $logements[] = $this->hydrate($row);
+        }
+        return $logements;
+    }
+
     public function insert(Logement $logement): void
     {
         $sql = "INSERT INTO Logement (adresse, lienPhotos, numTelProprio, emailProprio, loyer) 
