@@ -52,3 +52,4 @@
     require_once __DIR__ . '/controllers/controller_affichagePageSimple.class.php';
     require_once __DIR__ . '/controllers/controller_annonce.class.php';
     require_once __DIR__ . '/controllers/controllerCompteUtilisateur.class.php';
+    require_once __DIR__ . '/controllers/controller_logement.class.php';
