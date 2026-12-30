@@ -11,4 +11,24 @@
         <h3 class="mt-2"><strong>Logements à proximité de {{ entreprise.nom }}</strong></h3>
     </div>
 
+
+    <form method="get" action="index.php" class="card shadow mb-4 p-5" style="border-radius: 10px;">
+            <input type="hidden" name="controller" value="logement">
+            <input type="hidden" name="methode" value="lister">
+            <input type="hidden" name="email" value="{{ entreprise.email }}">
+
+            <div class="row g-3 align-items-end">
+                <div class="col-12 md:col-3">
+                    <label>Distance maximum (km)</label>
+                    <input type="number" name="distanceMax" class="form-control" value="{{ distanceMax }}">
+                </div>
+                <div class="col-12 md:col-3">
+                    <label>Loyer maximum (€/mois)</label>
+                    <input type="number" name="loyerMax" class="form-control" value="{{ loyerMax }}">
+                </div>
+                <div class="col-12 md:col-auto">
+                    <button type="submit" class="btn-outline theme-primary">Filtrer</button>
+                </div>
+            </div>
+    </form>       
 {% endblock %}
