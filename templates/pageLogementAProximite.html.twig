@@ -3,5 +3,12 @@
 {% block title %} Logements à proximité {% endblock %}
  
 {% block content %}
+<div>
+    <div class="pt-4 mb-4">
+        <a href="index.php?controller=entreprise&methode=afficher&email={{ entreprise.email }}">
+            ← Retour à la fiche de l'entreprise
+        </a>
+        <h3 class="mt-2"><strong>Logements à proximité de {{ entreprise.nom }}</strong></h3>
+    </div>
 
 {% endblock %}
