@@ -4,12 +4,12 @@ class Logement
 {
     private int $id;
     private string $adresse;
-    private string $lienPhotos;
-    private string $numTelProprio;
-    private string $emailProprio;
+    private ?string $lienPhotos;
+    private ?string $numTelProprio;
+    private ?string $emailProprio;
     private float $loyer;
 
-    public function __construct(int $pId = 0, ?string $pAdresse = null, ?string $pLienPhotos = null, ?string $pNumTelProprio = null, ?string $pEmailProprio = null, float $pLoyer = 0.0)
+    public function __construct(int $pId = 0, string $pAdresse = '', ?string $pLienPhotos = null, ?string $pNumTelProprio = null, ?string $pEmailProprio = null, float $pLoyer = 0.0)
     {
         $this->id = $pId;
         $this->adresse = $pAdresse;
@@ -39,32 +39,32 @@ class Logement
         $this->adresse = $adresse;
     }
 
-    public function getLienPhotos(): string
+    public function getLienPhotos(): ?string
     {
         return $this->lienPhotos;
     }
 
-    public function setLienPhotos(string $lienPhotos): void
+    public function setLienPhotos(?string $lienPhotos): void
     {
         $this->lienPhotos = $lienPhotos;
     }
 
-    public function getNumTelProprio(): string
+    public function getNumTelProprio(): ?string
     {
         return $this->numTelProprio;
     }
 
-    public function setNumTelProprio(string $numTelProprio): void
+    public function setNumTelProprio(?string $numTelProprio): void
     {
         $this->numTelProprio = $numTelProprio;
     }
 
-    public function getEmailProprio(): string
+    public function getEmailProprio(): ?string
     {
         return $this->emailProprio;
     }
 
-    public function setEmailProprio(string $emailProprio): void
+    public function setEmailProprio(?string $emailProprio): void
     {
         $this->emailProprio = $emailProprio;
     }

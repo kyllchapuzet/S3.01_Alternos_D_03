@@ -31,4 +31,29 @@
                 </div>
             </div>
     </form>       
+
+    <div class="row g-4">
+
+        <div class="col-12 lg:col-5">
+            {% for logement in logements %}
+                <details class="card shadow-sm mb-3 p-3" style="border-radius: 10px;">
+
+                    <summary class="d-flex align-items-center gap-3" style="list-style: none; cursor: pointer;">
+                        <img src="images/{{ logement.lienPhotos }}" alt="Photo du logement" class="rounded" width="100">
+                        <strong class="flex-grow-1">{{ logement.adresse }}</strong>
+                        <div><strong class="fg-primary fs-lg">{{ logement.loyer }} €</strong>/mois</div>
+                    </summary>
+
+                    <div class="border-top mt-3 pt-3">
+                        <p class="mb-1"><strong>Téléphone :</strong> {{ logement.numTelProprio }}</p>
+                        <p><strong>Email :</strong> {{ logement.emailProprio }}</p>
+                        <a href="mailto:{{ logement.emailProprio }}" class="btn-outline theme-primary">Contacter le propriétaire</a>
+                    </div>
+                    
+                </details>
+            {% else %}
+                <p>Aucun logement trouvé.</p>
+            {% endfor %}
+        </div>
+        
 {% endblock %}
